@@ -6,7 +6,7 @@ covers: []
 okrs: [OKR-1]
 invariants: [INV-1, INV-2, INV-3, INV-4]
 sources: ["_bmad-output/initiative-jobtrail/tickets/epic-application-tracking/prd-epic-application-tracking/prd-epic-application-tracking.md"]
-companions: ["_bmad-output/initiative-jobtrail/tickets/epic-application-tracking/prd-epic-application-tracking/prd-epic-application-tracking.md"]
+companions: ["_bmad-output/initiative-jobtrail/tickets/epic-application-tracking/prd-epic-application-tracking/prd-epic-application-tracking.md", "_bmad-output/initiative-jobtrail/tickets/epic-application-tracking/arch-epic-application-tracking/arch-epic-application-tracking.md"]
 after: []
 refined: true
 risk: medium
