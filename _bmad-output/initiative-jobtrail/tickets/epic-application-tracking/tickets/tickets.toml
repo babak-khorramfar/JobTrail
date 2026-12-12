@@ -1,0 +1,41 @@
+# Application tracking: agreed stories in build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Record an application with documents and details"
+description = "The user saves a job application with its Company, posting link, dates, documents, job description, notes and Status, and it is all still there after a restart. First story: it also sets up local storage so data and uploads never enter Git."
+verify = "Save an application to a new Company with two attached PDFs, restart the app, open it, download a PDF byte-identical to the original, and see that git status lists no database or upload file."
+covers = ["REQ-01", "REQ-02", "REQ-03", "REQ-04", "REQ-07", "REQ-08", "REQ-13", "REQ-15", "REQ-16", "REQ-17", "REQ-20", "REQ-21"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Find a company and see what I already applied to"
+description = "On opening the app the user types a Company name, picks the Company and sees all its Applications with Status and last-change date."
+verify = "Open the app, type part of a saved Company name, open it, and see every Application with Status and last-change date."
+covers = ["REQ-05", "REQ-06", "REQ-18", "REQ-22"]
+invariants = ["INV-1", "INV-2"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Track meetings, skill gaps and history"
+description = "The user logs Meetings with interviewers, notes and Skill gaps, moves an Application through Statuses, reads the full history years later, and deletes only after confirmation."
+verify = "Add two Meetings with Skill gaps to an Application, set it to rejected, reopen it and see all history; deleting it asks for confirmation first."
+covers = ["REQ-09", "REQ-10", "REQ-11", "REQ-12", "REQ-14", "REQ-19", "REQ-23", "REQ-24", "REQ-25", "REQ-26"]
+invariants = ["INV-1", "INV-2"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

@@ -1,0 +1,1 @@
+- (dynamic) First session: JobTrail story 1 (record an application) reviewed. Amelia (testable, but heavy) vs Sofia (defends slice); Winston obsesses over file+DB atomicity; John pushes first-run experience for other users; Sally wants states, not a design.
