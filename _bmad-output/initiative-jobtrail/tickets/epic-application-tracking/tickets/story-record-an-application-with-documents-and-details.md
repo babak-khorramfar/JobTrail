@@ -49,9 +49,11 @@ The user saves a job application with its Company, posting link, dates, document
 | REQ-01 | Save with no link | Saved; link empty | Automated test |
 | REQ-17 | Save two Applications with "Acme" then " acme " | One Company, two Applications | Automated test |
 | REQ-02, REQ-03, REQ-16 | Attach PDF, `.doc`, `.docx`, `.txt` and an unlisted type (`.zip`), then select each | All listed; each downloads | Automated test |
-| REQ-02 (failure) | Attach an unreadable file | Error shown; no Application saved | Negative test |
 | REQ-02 (failure) | Attach a good file, then a second file whose copy fails | Error shown; no Application saved; no orphan file left in uploads | Negative test |
 | REQ-11 | Paste 50,000 characters into the Application note | Stored and shown in full | Automated test |
+| REQ-02, INV-3 | Attach `resume.pdf` to two different Applications with different content | Both stored; neither overwrites the other; each downloads its own bytes | Automated test |
+| REQ-02 (failure) | Attach an unreadable file | Error names the file and says the Application was not saved | Negative test |
+| REQ-01 (first run) | Fresh clone, follow the start steps, open the app | App starts; empty list shown; an Application can be saved | Manual run |
 | REQ-04, REQ-13, REQ-15 | Enter job description, note, salary, location | All shown on the Application page | Automated test |
 | REQ-07, REQ-08 | Set Status applied, change it to interview after saving, then back to applied | Six values offered; each change date recorded | Automated test |
 | REQ-20 | Save data, restart the app | Everything still shown | Manual run |
@@ -70,6 +72,8 @@ Verify: Save an application to a new Company with two attached PDFs, restart the
 
 ## Notes
 
+- Suggested write order for a save: copy the file first, insert the row second, delete the copy if the insert fails.
+- Open question: where the database appears on a fresh clone and how the user starts the app is chosen in the build; the plan states it and the first-run row checks it.
 - Suggested build order inside this story: first save and reopen an Application without files (with local storage set up), then attach, download and the file-failure case.
 - Decision: 2026-12-12 The stack (local web app, SQLite, files stored locally) is chosen in the build of this story, with a short note on why.
 - Assumption: Company names match ignoring case and outer spaces; the posting link is optional.
