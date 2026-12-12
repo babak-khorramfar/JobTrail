@@ -1,0 +1,5 @@
+
+# BMad-installed skills (regenerable)
+.agents/
+.claude/skills/
+.context/
