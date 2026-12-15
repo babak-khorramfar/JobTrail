@@ -36,15 +36,15 @@ npm test
 
 ## Making a change
 
-1. Fork the repo and create a branch from `main`:
+1. Fork the repo and create a branch from `master`:
    `feat/<short-name>`, `fix/<short-name>`, `docs/<short-name>` or `chore/<short-name>`.
 2. Keep the change focused — one issue per pull request.
 3. Add or update tests for logic you change (Vitest).
 4. Write commits in the imperative mood: `Add company search`, not `Added…`.
-5. Open a pull request against `main`, fill in the template, and link the issue
+5. Open a pull request against `master`, fill in the template, and link the issue
    (`Closes #123`).
 
-`main` is protected: every change goes through a pull request, history is kept
+`master` is protected: every change goes through a pull request, history is kept
 linear (squash or rebase merge), and merged branches are deleted automatically.
 
 ## Reporting bugs and requesting features

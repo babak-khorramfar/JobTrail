@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-JobTrail has no releases yet. Only the latest `main` is supported.
+JobTrail has no releases yet. Only the latest `master` is supported.
 
 ## Reporting a vulnerability
 
