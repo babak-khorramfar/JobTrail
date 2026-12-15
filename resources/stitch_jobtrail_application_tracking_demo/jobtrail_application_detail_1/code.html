@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Acme GmbH — Senior Product Designer | JobTrail</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1F6F5C",
+            "background-light": "#f6f8f7",
+            "background-dark": "#131f1c",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-stone-800 font-display text-base leading-relaxed antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full bg-background-light">
+<div class="flex justify-between items-center w-full max-w-4xl mx-auto px-4 sm:px-6 py-3">
+<a class="font-display text-xl font-bold tracking-tight text-stone-900 min-h-[44px] flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" href="#">
+        JobTrail
+      </a>
+<a class="inline-flex items-center gap-1.5 bg-primary text-stone-50 font-medium text-sm px-4 py-2 rounded-lg min-h-[44px] hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-light transition-colors motion-reduce:transition-none" href="#">
+<span aria-hidden="true" class="material-symbols-outlined">add</span>
+<span>New application</span>
+</a>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-16">
+<!-- Back Link -->
+<nav aria-label="Breadcrumb" class="mb-6">
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 hover:text-stone-900 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded transition-colors motion-reduce:transition-none" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-stone-600">arrow_back</span>
+<span>Home</span>
+</a>
+</nav>
+<!-- Application Header -->
+<section aria-labelledby="application-title" class="pb-8 border-b border-stone-200/80">
+<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+<div class="space-y-2">
+<div class="flex flex-wrap items-center gap-3">
+<span class="text-sm font-medium text-stone-600">Acme GmbH</span>
+<!-- Status Badge: text label + shape -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100/80 text-amber-900 border border-amber-200" id="status-badge">
+<span aria-hidden="true" class="w-2 h-2 rounded-full bg-amber-600"></span>
+<span id="status-text">Screening</span>
+</span>
+</div>
+<h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900" id="application-title">
+            Senior Product Designer
+          </h1>
+</div>
+<!-- Quick Actions -->
+<div class="flex items-center gap-2.5 shrink-0">
+<div class="relative">
+<label class="sr-only" for="status-select">Change application status</label>
+<select class="appearance-none bg-stone-100/80 hover:bg-stone-200/60 text-stone-800 text-sm font-medium pl-3 pr-8 py-2 rounded-lg border border-stone-300/80 min-h-[44px] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors motion-reduce:transition-none cursor-pointer" id="status-select">
+<option value="Applied">Status: Applied</option>
+<option selected="" value="Screening">Status: Screening</option>
+<option value="Interview">Status: Interview</option>
+<option value="Offer">Status: Offer</option>
+<option value="Rejected">Status: Rejected</option>
+<option value="Ghosted">Status: Ghosted</option>
+</select>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-300/80 bg-stone-100/50 hover:bg-stone-200/60 text-stone-800 text-sm font-medium min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors motion-reduce:transition-none" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-stone-600">edit</span>
+<span>Edit</span>
+</button>
+</div>
+</div>
+<!-- Key Details Summary Grid -->
+<dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-6 border-t border-stone-200/60">
+<div>
+<dt class="text-xs font-medium text-stone-600">Applied date</dt>
+<dd class="mt-1 text-sm font-medium text-stone-900">4 Dec</dd>
+</div>
+<div>
+<dt class="text-xs font-medium text-stone-600">Salary range</dt>
+<dd class="mt-1 text-sm font-medium text-stone-900">€85,000 – €95,000</dd>
+</div>
+<div>
+<dt class="text-xs font-medium text-stone-600">Work location</dt>
+<dd class="mt-1 text-sm font-medium text-stone-900">Hybrid / Berlin</dd>
+</div>
+<div>
+<dt class="text-xs font-medium text-stone-600">Posting link</dt>
+<dd class="mt-1 text-sm font-medium">
+<a class="inline-flex items-center gap-1 text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded break-all" href="https://acme.example/careers/senior-product-designer" rel="noopener noreferrer" target="_blank">
+<span class="truncate max-w-[200px]">acme.example/careers/...</span>
+<span aria-hidden="true" class="material-symbols-outlined text-base shrink-0">open_in_new</span>
+</a>
+</dd>
+</div>
+</dl>
+</section>
+<!-- Activity / Timeline Section -->
+<section aria-labelledby="activity-heading" class="py-8 border-b border-stone-200/80">
+<div class="flex items-center justify-between mb-5">
+<h2 class="text-lg font-semibold tracking-tight text-stone-900" id="activity-heading">Activity</h2>
+</div>
+<ol class="space-y-4 max-w-[70ch]" id="activity-list">
+<li class="flex items-baseline gap-4 text-sm">
+<span class="w-16 shrink-0 font-medium text-stone-600">4 Dec</span>
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0 translate-y-[-1px]"></span>
+<span class="text-stone-800">Phone screen scheduled with Lena (Recruiter) for 9 Dec at 14:00</span>
+</li>
+<li class="flex items-baseline gap-4 text-sm">
+<span class="w-16 shrink-0 font-medium text-stone-600">28 Nov</span>
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-stone-400 shrink-0 translate-y-[-1px]"></span>
+<span class="text-stone-800">Applied via company careers page</span>
+</li>
+</ol>
+<!-- Inline Add Note / Update -->
+<form class="mt-6 flex flex-col sm:flex-row gap-2.5 max-w-[70ch]" id="activity-form">
+<label class="sr-only" for="new-activity-input">Add note or update</label>
+<input class="flex-1 bg-stone-100/70 border border-stone-300/80 rounded-lg px-3.5 py-2 text-sm text-stone-900 placeholder:text-stone-600 min-h-[44px] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" id="new-activity-input" placeholder="+ Add note or update (e.g., Sent thank you email)" type="text"/>
+<button class="inline-flex items-center justify-center px-4 py-2 rounded-lg border border-stone-300/80 bg-stone-100/80 hover:bg-stone-200/70 text-stone-800 text-sm font-medium min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors motion-reduce:transition-none shrink-0" type="submit">
+          Add update
+        </button>
+</form>
+</section>
+<!-- Documents Section -->
+<section aria-labelledby="documents-heading" class="py-8 border-b border-stone-200/80">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-semibold tracking-tight text-stone-900" id="documents-heading">Documents</h2>
+<label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-300/80 bg-stone-100/60 hover:bg-stone-200/60 text-stone-800 text-sm font-medium min-h-[44px] cursor-pointer focus-within:ring-2 focus-within:ring-primary transition-colors motion-reduce:transition-none">
+<span aria-hidden="true" class="material-symbols-outlined text-stone-600">attach_file</span>
+<span>Attach file</span>
+<input class="sr-only" id="file-upload" type="file"/>
+</label>
+</div>
+<ul class="divide-y divide-stone-200/70 border border-stone-200/80 rounded-lg bg-stone-100/30" id="documents-list">
+<li class="flex items-center justify-between gap-4 px-4 py-3">
+<div class="flex items-center gap-3 min-w-0">
+<span aria-hidden="true" class="material-symbols-outlined text-stone-600 shrink-0">description</span>
+<div class="min-w-0">
+<p class="text-sm font-medium text-stone-900 truncate">ali-resume-v7.pdf</p>
+<p class="text-xs text-stone-600">184 KB</p>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Download ali-resume-v7.pdf" class="p-2 text-stone-600 hover:text-stone-900 rounded-lg min-h-[44px] min-w-[44px] inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">download</span>
+</button>
+<button aria-label="Remove ali-resume-v7.pdf" class="remove-doc-btn p-2 text-stone-600 hover:text-stone-900 rounded-lg min-h-[44px] min-w-[44px] inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">close</span>
+</button>
+</div>
+</li>
+<li class="flex items-center justify-between gap-4 px-4 py-3">
+<div class="flex items-center gap-3 min-w-0">
+<span aria-hidden="true" class="material-symbols-outlined text-stone-600 shrink-0">description</span>
+<div class="min-w-0">
+<p class="text-sm font-medium text-stone-900 truncate">cover-acme.pdf</p>
+<p class="text-xs text-stone-600">62 KB</p>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Download cover-acme.pdf" class="p-2 text-stone-600 hover:text-stone-900 rounded-lg min-h-[44px] min-w-[44px] inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">download</span>
+</button>
+<button aria-label="Remove cover-acme.pdf" class="remove-doc-btn p-2 text-stone-600 hover:text-stone-900 rounded-lg min-h-[44px] min-w-[44px] inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">close</span>
+</button>
+</div>
+</li>
+</ul>
+</section>
+<!-- Job Description Section -->
+<section aria-labelledby="jd-heading" class="py-8 border-b border-stone-200/80">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-semibold tracking-tight text-stone-900" id="jd-heading">Job description</h2>
+<button aria-controls="jd-content" aria-expanded="true" class="inline-flex items-center gap-1 text-sm font-medium text-stone-600 hover:text-stone-900 min-h-[44px] px-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="toggle-jd-btn" type="button">
+<span id="toggle-jd-label">Collapse</span>
+<span aria-hidden="true" class="material-symbols-outlined" id="toggle-jd-icon">expand_less</span>
+</button>
+</div>
+<div class="space-y-4 text-sm text-stone-700 leading-relaxed max-w-[70ch]" id="jd-content">
+<p>
+          Acme GmbH is looking for a Senior Product Designer to join our Core Workflows team in Berlin. You will partner closely with engineering and product management to simplify complex operational tools for European logistics teams.
+        </p>
+<ul class="list-disc pl-5 space-y-1.5">
+<li>Lead end-to-end product design from discovery and framing through shipped UI.</li>
+<li>Maintain and evolve our internal design system with a focus on accessibility and keyboard-first workflows.</li>
+<li>Conduct regular usability sessions with dispatchers and warehouse leads.</li>
+</ul>
+</div>
+</section>
+<!-- Personal Notes Section -->
+<section aria-labelledby="notes-heading" class="pt-8">
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-lg font-semibold tracking-tight text-stone-900" id="notes-heading">Personal notes</h2>
+<span class="text-xs text-stone-600" id="notes-saved-indicator">Saved locally</span>
+</div>
+<label class="sr-only" for="personal-notes">Personal notes</label>
+<textarea class="w-full max-w-[70ch] bg-stone-100/50 border border-stone-300/80 rounded-lg p-4 text-sm text-stone-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" id="personal-notes" placeholder="Write interview prep questions, referral details, or first impressions..." rows="5">Referred by Jonas (Frontend Lead). Ask Lena about the team size and whether they use Figma variables in production. Prepare the logistics dashboard case study for the portfolio walkthrough.</textarea>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-background-light mt-auto">
+<div class="flex justify-between items-center w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 border-t border-stone-200/80">
+<p class="font-display text-sm text-stone-600">
+        Saved on this computer. No account, no network.
+      </p>
+<span class="font-display text-sm font-semibold text-stone-700">JobTrail</span>
+</div>
+</footer>
+<script>
+    // Status change interaction
+    const statusSelect = document.getElementById('status-select');
+    const statusBadge = document.getElementById('status-badge');
+    const statusText = document.getElementById('status-text');
+
+    const statusStyles = {
+      Applied: { bg: 'bg-stone-200/70', text: 'text-stone-800', border: 'border-stone-300', dot: 'bg-stone-600' },
+      Screening: { bg: 'bg-amber-100/80', text: 'text-amber-900', border: 'border-amber-200', dot: 'bg-amber-600' },
+      Interview: { bg: 'bg-primary/10', text: 'text-primary', border: 'border-primary/25', dot: 'bg-primary' },
+      Offer: { bg: 'bg-primary/15', text: 'text-primary', border: 'border-primary/30', dot: 'bg-primary' },
+      Rejected: { bg: 'bg-stone-200/60', text: 'text-stone-600', border: 'border-stone-300', dot: 'bg-stone-400' },
+      Ghosted: { bg: 'bg-stone-200/60', text: 'text-stone-600', border: 'border-stone-300', dot: 'bg-stone-400' }
+    };
+
+    statusSelect.addEventListener('change', (e) => {
+      const val = e.target.value;
+      const s = statusStyles[val] || statusStyles.Applied;
+      statusBadge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${s.bg} ${s.text} ${s.border}`;
+      statusBadge.querySelector('span:first-child').className = `w-2 h-2 rounded-full ${s.dot}`;
+      statusText.textContent = val;
+    });
+
+    // Add activity update
+    const activityForm = document.getElementById('activity-form');
+    const activityInput = document.getElementById('new-activity-input');
+    const activityList = document.getElementById('activity-list');
+
+    activityForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = activityInput.value.trim();
+      if (!text) return;
+
+      const li = document.createElement('li');
+      li.className = 'flex items-baseline gap-4 text-sm';
+      li.innerHTML = `
+        <span class="w-16 shrink-0 font-medium text-stone-600">Today</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0 translate-y-[-1px]" aria-hidden="true"></span>
+        <span class="text-stone-800"></span>
+      `;
+      li.querySelector('span:last-child').textContent = text;
+      activityList.prepend(li);
+      activityInput.value = '';
+    });
+
+    // Collapsible Job Description
+    const toggleJdBtn = document.getElementById('toggle-jd-btn');
+    const jdContent = document.getElementById('jd-content');
+    const toggleJdLabel = document.getElementById('toggle-jd-label');
+    const toggleJdIcon = document.getElementById('toggle-jd-icon');
+
+    toggleJdBtn.addEventListener('click', () => {
+      const isExpanded = toggleJdBtn.getAttribute('aria-expanded') === 'true';
+      toggleJdBtn.setAttribute('aria-expanded', String(!isExpanded));
+      jdContent.classList.toggle('hidden', isExpanded);
+      toggleJdLabel.textContent = isExpanded ? 'Expand' : 'Collapse';
+      toggleJdIcon.textContent = isExpanded ? 'expand_more' : 'expand_less';
+    });
+
+    // Remove document
+    document.getElementById('documents-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('.remove-doc-btn');
+      if (btn) {
+        btn.closest('li').remove();
+      }
+    });
+
+    // Attach file simulation
+    document.getElementById('file-upload').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const sizeKb = Math.max(1, Math.round(file.size / 1024));
+      const li = document.createElement('li');
+      li.className = 'flex items-center justify-between gap-4 px-4 py-3';
+      li.innerHTML = `
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="material-symbols-outlined text-stone-600 shrink-0" aria-hidden="true">description</span>
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-stone-900 truncate"></p>
+            <p class="text-xs text-stone-600">${sizeKb} KB</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" class="p-2 text-stone-600 hover:text-stone-900 rounded-lg min-h-[44px] min-w-[44px] inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+          </button>
+          <button type="button" class="remove-doc-btn p-2 text-stone-600 hover:text-stone-900 rounded-lg min-h-[44px] min-w-[44px] inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+      `;
+      li.querySelector('p.font-medium').textContent = file.name;
+      document.getElementById('documents-list').appendChild(li);
+      e.target.value = '';
+    });
+
+    // Personal notes local-save feedback
+    const notesArea = document.getElementById('personal-notes');
+    const notesIndicator = document.getElementById('notes-saved-indicator');
+    let saveTimeout;
+    notesArea.addEventListener('input', () => {
+      notesIndicator.textContent = 'Saving...';
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        notesIndicator.textContent = 'Saved locally';
+      }, 400);
+    });
+  </script>
+</body></html>

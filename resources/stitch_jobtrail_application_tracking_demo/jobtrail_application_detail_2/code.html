@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Beta Ltd — Senior Frontend Engineer | JobTrail</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1F6F5C",
+            "background-light": "#f6f8f7",
+            "background-dark": "#131f1c",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background-light text-stone-900 font-display antialiased min-h-screen flex flex-col selection:bg-primary/15 selection:text-primary">
+<!-- TopNavBar -->
+<header class="bg-background-light sticky top-0 z-30 shadow-sm">
+<div class="flex justify-between items-center w-full max-w-4xl mx-auto px-4 sm:px-6 py-3">
+<a class="font-display text-xl font-bold tracking-tight text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1 -ml-1 min-h-[44px] inline-flex items-center" href="#">
+        JobTrail
+      </a>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] text-sm font-medium text-primary border border-primary/30 rounded-lg hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors motion-reduce:transition-none" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span>
+<span>New application</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="mb-6">
+<ol class="flex items-center gap-2 text-sm text-stone-600">
+<li>
+<a class="hover:text-stone-900 underline decoration-stone-300 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" href="#">Companies</a>
+</li>
+<li aria-hidden="true" class="text-stone-400">/</li>
+<li aria-current="page" class="text-stone-900 font-medium">Beta Ltd</li>
+</ol>
+</nav>
+<!-- Application Header -->
+<section aria-labelledby="role-title" class="pb-8 border-b border-stone-200">
+<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+<div>
+<p class="text-base font-medium text-stone-600 mb-1">Beta Ltd</p>
+<h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900" id="role-title">
+            Senior Frontend Engineer
+          </h1>
+</div>
+<!-- Status Pill & Dropdown -->
+<div class="flex items-center gap-3 self-start">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20" id="status-pill">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span id="status-pill-text">Interview</span>
+</span>
+<label class="sr-only" for="status-select">Change application status</label>
+<select class="text-sm bg-white border border-stone-300 rounded-lg px-3 py-2 min-h-[44px] text-stone-800 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" id="status-select">
+<option value="applied">Applied</option>
+<option value="screening">Screening</option>
+<option selected="" value="interview">Interview</option>
+<option value="offer">Offer</option>
+<option value="rejected">Rejected</option>
+<option value="ghosted">Ghosted</option>
+</select>
+</div>
+</div>
+<!-- Metadata Row -->
+<dl class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-stone-600">
+<div class="flex items-center gap-1.5">
+<dt class="sr-only">Applied date</dt>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-stone-400">calendar_today</span>
+<dd>Applied 1 Dec</dd>
+</div>
+<div class="flex items-center gap-1.5">
+<dt class="sr-only">Salary range</dt>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-stone-400">payments</span>
+<dd>€70–85k</dd>
+</div>
+<div class="flex items-center gap-1.5">
+<dt class="sr-only">Location</dt>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-stone-400">location_on</span>
+<dd>Remote (Berlin)</dd>
+</div>
+<div class="flex items-center gap-1.5">
+<dt class="sr-only">Job posting</dt>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-stone-400">open_in_new</span>
+<dd>
+<a class="text-primary font-medium hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" href="#">Posting</a>
+</dd>
+</div>
+</dl>
+</section>
+<!-- Two-Column Layout -->
+<div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+<!-- LEFT Main Column -->
+<div class="lg:col-span-8 space-y-10">
+<!-- Meetings Timeline -->
+<section aria-labelledby="meetings-heading">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-lg font-semibold tracking-tight text-stone-900" id="meetings-heading">Meetings</h2>
+<button class="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] text-sm font-medium text-primary hover:bg-primary/5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors motion-reduce:transition-none" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span>
+<span>Add meeting</span>
+</button>
+</div>
+<ol class="relative border-l border-stone-300 ml-2.5 space-y-8">
+<!-- Meeting 1: Technical interview -->
+<li class="pl-6 relative">
+<span aria-hidden="true" class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-background-light"></span>
+<div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+<h3 class="text-base font-semibold text-stone-900">Technical interview · 9 Dec · with Sara, Tom</h3>
+</div>
+<!-- Pasted Free-Text Notes -->
+<div class="bg-white border border-stone-200 rounded-lg p-4 font-mono text-sm leading-relaxed text-stone-800 whitespace-pre-line">Questions asked:
+- Walk through how you'd structure a design system in Tailwind without runtime CSS-in-JS.
+- Live debugging: fixed a stale closure in a debounced search hook.
+- Discussed accessibility for custom comboboxes (aria-activedescendant vs roving tabindex).
+
+How it went:
+Good rapport with Sara (staff eng) and Tom (EM). Felt solid on the React/a11y parts, stumbled slightly on complex CSS grid subgrid fallback behavior.</div>
+<!-- Skill Gaps -->
+<div class="mt-5">
+<h4 class="text-xs font-semibold uppercase tracking-wider text-stone-600 mb-2.5">Skill gaps</h4>
+<ul class="space-y-2 mb-3" id="skill-gaps-list">
+<li class="flex items-start justify-between gap-3 py-2 px-3 bg-amber-50/70 border border-amber-200/80 rounded-lg text-sm">
+<div>
+<span class="font-medium text-stone-900">Tailwind</span>
+<span class="text-stone-600"> — Review arbitrary value vs theme token conventions</span>
+</div>
+<button aria-label="Remove Tailwind skill gap" class="remove-gap text-stone-400 hover:text-stone-700 p-1 -m-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</li>
+<li class="flex items-start justify-between gap-3 py-2 px-3 bg-amber-50/70 border border-amber-200/80 rounded-lg text-sm">
+<div>
+<span class="font-medium text-stone-900">CSS grid</span>
+<span class="text-stone-600"> — Practice subgrid fallbacks</span>
+</div>
+<button aria-label="Remove CSS grid skill gap" class="remove-gap text-stone-400 hover:text-stone-700 p-1 -m-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</li>
+</ul>
+<!-- Add Skill Gap Inline Input -->
+<form class="flex items-center gap-2" id="add-gap-form">
+<label class="sr-only" for="new-skill-gap">Add skill gap</label>
+<input class="flex-1 text-sm bg-white border border-stone-300 rounded-lg px-3 py-2 min-h-[44px] text-stone-900 placeholder:text-stone-600 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" id="new-skill-gap" placeholder="Add skill gap..." type="text"/>
+<button class="px-3.5 py-2 min-h-[44px] text-sm font-medium text-stone-700 bg-white border border-stone-300 rounded-lg hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors motion-reduce:transition-none" type="submit">
+                    Add
+                  </button>
+</form>
+</div>
+</li>
+<!-- Meeting 2: Phone screen -->
+<li class="pl-6 relative">
+<span aria-hidden="true" class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-stone-400 ring-4 ring-background-light"></span>
+<h3 class="text-base font-medium text-stone-800">Phone screen · 4 Dec</h3>
+<p class="mt-1 text-sm text-stone-600">30 min intro call with recruiter. Confirmed remote Berlin setup and €70–85k band.</p>
+</li>
+</ol>
+</section>
+<!-- Application Notes -->
+<section aria-labelledby="notes-heading" class="pt-6 border-t border-stone-200">
+<label class="block text-lg font-semibold tracking-tight text-stone-900 mb-3" for="application-notes" id="notes-heading">
+            Application notes
+          </label>
+<textarea class="w-full text-base leading-relaxed bg-white border border-stone-300 rounded-lg p-3.5 text-stone-900 placeholder:text-stone-600 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" id="application-notes" rows="5">Team is 6 frontend engineers, migrating from legacy CSS modules to Tailwind. Next step would be a final architecture chat with the CTO if this round goes well.</textarea>
+</section>
+</div>
+<!-- RIGHT Sidebar -->
+<aside class="lg:col-span-4 space-y-8">
+<!-- Documents -->
+<section aria-labelledby="documents-heading" class="pb-6 border-b border-stone-200">
+<h2 class="text-sm font-semibold uppercase tracking-wider text-stone-600 mb-3" id="documents-heading">Documents</h2>
+<ul class="space-y-2">
+<li class="flex items-center justify-between gap-2 py-1.5">
+<div class="flex items-center gap-2 min-w-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-stone-400 shrink-0">description</span>
+<span class="text-sm text-stone-800 truncate">ali-resume-v7.pdf</span>
+</div>
+<a aria-label="Download ali-resume-v7.pdf" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-stone-600 hover:text-primary rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" download="" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">download</span>
+</a>
+</li>
+<li class="flex items-center justify-between gap-2 py-1.5">
+<div class="flex items-center gap-2 min-w-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-stone-400 shrink-0">description</span>
+<span class="text-sm text-stone-800 truncate">cover-beta.pdf</span>
+</div>
+<a aria-label="Download cover-beta.pdf" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-stone-600 hover:text-primary rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" download="" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">download</span>
+</a>
+</li>
+</ul>
+</section>
+<!-- Status History -->
+<section aria-labelledby="history-heading" class="pb-6 border-b border-stone-200">
+<h2 class="text-sm font-semibold uppercase tracking-wider text-stone-600 mb-3" id="history-heading">Status history</h2>
+<ol class="space-y-2.5 text-sm">
+<li class="flex items-center justify-between text-stone-600">
+<span>Applied</span>
+<time class="text-stone-600" datetime="2024-12-01">1 Dec</time>
+</li>
+<li class="flex items-center justify-between text-stone-600">
+<span>Screening</span>
+<time class="text-stone-600" datetime="2024-12-04">4 Dec</time>
+</li>
+<li class="flex items-center justify-between font-medium text-stone-900">
+<span class="inline-flex items-center gap-1.5">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Interview
+              </span>
+<time class="text-stone-600" datetime="2024-12-09">9 Dec</time>
+</li>
+</ol>
+</section>
+<!-- Job Description Accordion -->
+<section aria-labelledby="jd-heading">
+<h2 class="sr-only" id="jd-heading">Job description</h2>
+<details class="group">
+<summary class="flex items-center justify-between cursor-pointer list-none py-2 min-h-[44px] text-sm font-medium text-primary hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+<span>Show job description</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] transition-transform group-open:rotate-180 motion-reduce:transition-none">expand_more</span>
+</summary>
+<div class="mt-3 text-sm leading-relaxed text-stone-700 space-y-3">
+<p>We are looking for a Senior Frontend Engineer to help build our core web application. You will work closely with product designers and backend engineers to ship accessible, fast interfaces.</p>
+<p>Requirements: 5+ years with modern JavaScript/TypeScript, deep CSS &amp; layout knowledge, and experience maintaining shared UI components.</p>
+</div>
+</details>
+</section>
+</aside>
+</div>
+<!-- Quiet Danger Zone -->
+<section aria-labelledby="danger-heading" class="mt-16 pt-8 border-t border-stone-200 flex items-center justify-between">
+<div>
+<h2 class="text-sm font-medium text-stone-900" id="danger-heading">Remove this application</h2>
+<p class="text-sm text-stone-600">Permanently delete this record from your local notebook.</p>
+</div>
+<button class="px-4 py-2 min-h-[44px] text-sm font-medium text-red-700 hover:bg-red-50 border border-red-200 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 transition-colors motion-reduce:transition-none" id="open-delete-dialog" type="button">
+        Delete application
+      </button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-background-light mt-auto">
+<div class="flex justify-between items-center w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 border-t border-stone-200">
+<p class="text-sm text-stone-600">Saved on this computer. No account, no network.</p>
+</div>
+</footer>
+<!-- Confirmation Dialog Overlay (Shown Open) -->
+<div aria-describedby="dialog-desc" aria-labelledby="dialog-title" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40" id="delete-dialog" role="dialog">
+<div class="bg-background-light border border-stone-200 rounded-xl max-w-md w-full p-6 shadow-lg">
+<div class="flex items-start gap-3">
+<span aria-hidden="true" class="material-symbols-outlined text-amber-600 text-[24px] shrink-0 mt-0.5">warning</span>
+<div>
+<h2 class="text-base font-semibold text-stone-900" id="dialog-title">Delete this application?</h2>
+<p class="mt-1.5 text-sm leading-relaxed text-stone-600" id="dialog-desc">
+            Its documents, meetings and notes go with it. This can't be undone.
+          </p>
+</div>
+</div>
+<div class="mt-6 flex items-center justify-end gap-3">
+<button class="px-4 py-2 min-h-[44px] text-sm font-medium text-stone-700 bg-white border border-stone-300 rounded-lg hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors motion-reduce:transition-none" id="cancel-delete" type="button">
+          Cancel
+        </button>
+<button class="px-4 py-2 min-h-[44px] text-sm font-medium text-white bg-red-700 rounded-lg hover:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 transition-colors motion-reduce:transition-none" id="confirm-delete" type="button">
+          Delete
+        </button>
+</div>
+</div>
+</div>
+<script>
+    // Status dropdown sync
+    const statusSelect = document.getElementById('status-select');
+    const statusPillText = document.getElementById('status-pill-text');
+    statusSelect.addEventListener('change', (e) => {
+      const label = e.target.options[e.target.selectedIndex].text;
+      statusPillText.textContent = label;
+    });
+
+    // Skill gaps add/remove
+    const gapForm = document.getElementById('add-gap-form');
+    const gapInput = document.getElementById('new-skill-gap');
+    const gapList = document.getElementById('skill-gaps-list');
+
+    gapList.addEventListener('click', (e) => {
+      const btn = e.target.closest('.remove-gap');
+      if (btn) {
+        btn.closest('li').remove();
+      }
+    });
+
+    gapForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = gapInput.value.trim();
+      if (!val) return;
+      const li = document.createElement('li');
+      li.className = 'flex items-start justify-between gap-3 py-2 px-3 bg-amber-50/70 border border-amber-200/80 rounded-lg text-sm';
+      li.innerHTML = `
+        <div><span class="font-medium text-stone-900"></span></div>
+        <button type="button" aria-label="Remove skill gap" class="remove-gap text-stone-400 hover:text-stone-700 p-1 -m-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      `;
+      li.querySelector('span.font-medium').textContent = val;
+      gapList.appendChild(li);
+      gapInput.value = '';
+    });
+
+    // Delete dialog controls
+    const deleteDialog = document.getElementById('delete-dialog');
+    const openDeleteBtn = document.getElementById('open-delete-dialog');
+    const cancelDeleteBtn = document.getElementById('cancel-delete');
+    const confirmDeleteBtn = document.getElementById('confirm-delete');
+
+    cancelDeleteBtn.addEventListener('click', () => {
+      deleteDialog.classList.add('hidden');
+      openDeleteBtn.focus();
+    });
+
+    openDeleteBtn.addEventListener('click', () => {
+      deleteDialog.classList.remove('hidden');
+      cancelDeleteBtn.focus();
+    });
+
+    confirmDeleteBtn.addEventListener('click', () => {
+      deleteDialog.classList.add('hidden');
+    });
+  </script>
+</body></html>

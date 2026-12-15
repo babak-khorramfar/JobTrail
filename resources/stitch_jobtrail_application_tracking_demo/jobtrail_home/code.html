@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>JobTrail — Did I already apply here?</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1F6F5C",
+            "background-light": "#f6f8f7",
+            "background-dark": "#131f1c",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-stone-900 font-display antialiased min-h-screen flex flex-col selection:bg-primary/15 selection:text-primary">
+<!-- Slim Top Bar -->
+<header class="w-full bg-background-light/95 sticky top-0 z-10 shadow-[0_1px_2px_rgba(19,31,28,0.04)]">
+<div class="flex justify-between items-center w-full max-w-4xl mx-auto px-4 sm:px-6 py-3">
+<a class="text-xl font-bold tracking-tight text-stone-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1 -ml-1 min-h-[44px] inline-flex items-center" href="#">
+        JobTrail
+      </a>
+<button class="inline-flex items-center justify-center gap-1.5 bg-primary text-background-light font-medium text-sm px-4 py-2 rounded-lg min-h-[44px] hover:bg-primary/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-light transition-colors motion-reduce:transition-none" id="new-app-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span>
+<span>New application</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-16">
+<!-- Hero / Main Lookup -->
+<section aria-labelledby="lookup-heading" class="max-w-2xl">
+<h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 mb-6" id="lookup-heading">
+        Did I already apply here?
+      </h1>
+<div class="relative">
+<label class="block text-sm font-medium text-stone-700 mb-2" for="company-search">
+          Search companies
+        </label>
+<div class="relative flex items-center">
+<span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-stone-600 pointer-events-none text-[22px]">search</span>
+<input autocomplete="off" class="w-full min-h-[52px] pl-11 pr-10 py-3 text-base sm:text-lg bg-stone-50 text-stone-900 placeholder:text-stone-600 border border-stone-300 rounded-xl shadow-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25 transition-colors motion-reduce:transition-none" id="company-search" name="company-search" placeholder="Type a company name, e.g. Acme" type="search" value="Acme"/>
+</div>
+</div>
+<!-- Live Results List -->
+<div aria-live="polite" class="mt-6">
+<div class="flex items-baseline justify-between mb-2">
+<h2 class="text-xs font-semibold uppercase tracking-wider text-stone-600" id="results-label">
+            Matching companies
+          </h2>
+<span class="text-xs text-stone-600" id="results-count">1 match</span>
+</div>
+<ul class="divide-y divide-stone-200/80 border-t border-b border-stone-200/80 bg-stone-50/60 rounded-lg" id="results-list">
+<!-- Match for Acme -->
+<li class="company-row" data-name="Acme GmbH">
+<a class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3.5 min-h-[44px] hover:bg-stone-100/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary transition-colors motion-reduce:transition-none" href="#acme">
+<div>
+<p class="text-base font-semibold text-stone-900">Acme GmbH</p>
+<p class="text-sm text-stone-600 mt-0.5">1 application · last change 4 Dec · Screening</p>
+</div>
+<div class="shrink-0">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100/80 text-amber-900 border border-amber-300/70">
+<svg aria-hidden="true" class="w-2.5 h-2.5 shrink-0" viewbox="0 0 10 10">
+<polygon fill="currentColor" points="5,1 9,5 5,9 1,5"></polygon>
+</svg>
+<span>Screening</span>
+</span>
+</div>
+</a>
+</li>
+</ul>
+<!-- Recent companies below -->
+<div class="mt-6">
+<h3 class="text-xs font-semibold uppercase tracking-wider text-stone-600 mb-2">
+            Other recent companies
+          </h3>
+<ul class="divide-y divide-stone-200/80 border-t border-b border-stone-200/80">
+<li class="company-row" data-name="Beta Ltd">
+<a class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-2 py-3 min-h-[44px] hover:bg-stone-100/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary rounded transition-colors motion-reduce:transition-none" href="#beta">
+<div>
+<p class="text-base font-medium text-stone-900">Beta Ltd</p>
+<p class="text-sm text-stone-600">12 Dec</p>
+</div>
+<div class="shrink-0">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-stone-200/70 text-stone-800 border border-stone-300/80">
+<svg aria-hidden="true" class="w-2.5 h-2.5 shrink-0" viewbox="0 0 10 10">
+<circle cx="5" cy="5" fill="currentColor" r="3.5"></circle>
+</svg>
+<span>Applied</span>
+</span>
+</div>
+</a>
+</li>
+<li class="company-row" data-name="Northwind">
+<a class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-2 py-3 min-h-[44px] hover:bg-stone-100/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary rounded transition-colors motion-reduce:transition-none" href="#northwind">
+<div>
+<p class="text-base font-medium text-stone-900">Northwind</p>
+<p class="text-sm text-stone-600">2 Nov</p>
+</div>
+<div class="shrink-0">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600 border border-stone-300">
+<svg aria-hidden="true" class="w-2.5 h-2.5 shrink-0" viewbox="0 0 10 10">
+<path d="M2 2 L8 8 M8 2 L2 8" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+</svg>
+<span>Rejected</span>
+</span>
+</div>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Recent Activity -->
+<section aria-labelledby="activity-heading" class="mt-12 max-w-2xl">
+<h2 class="text-lg font-semibold tracking-tight text-stone-900 mb-3" id="activity-heading">
+        Recent activity
+      </h2>
+<ul class="divide-y divide-stone-200/80 border-t border-b border-stone-200/80 text-sm">
+<li class="py-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+<time class="text-stone-600 w-20 shrink-0 tabular-nums" datetime="2024-12-12">12 Dec</time>
+<span class="font-medium text-stone-900 w-32 shrink-0">Beta Ltd</span>
+<span class="text-stone-700">Applied</span>
+</li>
+<li class="py-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+<time class="text-stone-600 w-20 shrink-0 tabular-nums" datetime="2024-12-04">4 Dec</time>
+<span class="font-medium text-stone-900 w-32 shrink-0">Acme GmbH</span>
+<span class="text-stone-700">Phone screen</span>
+</li>
+<li class="py-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+<time class="text-stone-600 w-20 shrink-0 tabular-nums" datetime="2024-11-28">28 Nov</time>
+<span class="font-medium text-stone-900 w-32 shrink-0">Kestrel Systems</span>
+<span class="text-stone-700">Status changed to Interview</span>
+</li>
+<li class="py-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+<time class="text-stone-600 w-20 shrink-0 tabular-nums" datetime="2024-11-02">2 Nov</time>
+<span class="font-medium text-stone-900 w-32 shrink-0">Northwind</span>
+<span class="text-stone-700">Status changed to Rejected</span>
+</li>
+</ul>
+</section>
+</main>
+<!-- Local-First Footer -->
+<footer class="w-full bg-background-light mt-auto">
+<div class="flex justify-between items-center w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 text-sm text-stone-600">
+<p>Saved on this computer. No account, no network.</p>
+</div>
+</footer>
+<script>
+    (function () {
+      const searchInput = document.getElementById('company-search');
+      const resultsList = document.getElementById('results-list');
+      const resultsCount = document.getElementById('results-count');
+      const resultsLabel = document.getElementById('results-label');
+
+      const companies = [
+        {
+          name: 'Acme GmbH',
+          meta: '1 application · last change 4 Dec · Screening',
+          status: 'Screening',
+          badgeClass: 'bg-amber-100/80 text-amber-900 border-amber-300/70',
+          icon: '<polygon points="5,1 9,5 5,9 1,5" fill="currentColor" />'
+        },
+        {
+          name: 'Beta Ltd',
+          meta: '1 application · last change 12 Dec · Applied',
+          status: 'Applied',
+          badgeClass: 'bg-stone-200/70 text-stone-800 border-stone-300/80',
+          icon: '<circle cx="5" cy="5" r="3.5" fill="currentColor" />'
+        },
+        {
+          name: 'Northwind',
+          meta: '1 application · last change 2 Nov · Rejected',
+          status: 'Rejected',
+          badgeClass: 'bg-stone-100 text-stone-600 border-stone-300',
+          icon: '<path d="M2 2 L8 8 M8 2 L2 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />'
+        }
+      ];
+
+      function renderResults(query) {
+        const q = query.trim().toLowerCase();
+        const matches = q
+          ? companies.filter(c => c.name.toLowerCase().includes(q))
+          : companies;
+
+        resultsLabel.textContent = q ? 'Matching companies' : 'All saved companies';
+        resultsCount.textContent = matches.length === 1 ? '1 match' : `${matches.length} matches`;
+
+        if (matches.length === 0) {
+          resultsList.innerHTML = `
+            <li class="px-4 py-5 text-sm text-stone-600">
+              No saved applications for "<span class="font-medium text-stone-900">${query.replace(/</g, '&lt;')}</span>". You haven't applied here yet.
+            </li>
+          `;
+          return;
+        }
+
+        resultsList.innerHTML = matches.map(c => `
+          <li>
+            <a href="#${c.name.toLowerCase().replace(/\s+/g, '-')}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3.5 min-h-[44px] hover:bg-stone-100/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary transition-colors motion-reduce:transition-none">
+              <div>
+                <p class="text-base font-semibold text-stone-900">${c.name}</p>
+                <p class="text-sm text-stone-600 mt-0.5">${c.meta}</p>
+              </div>
+              <div class="shrink-0">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${c.badgeClass}">
+                  <svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 10 10" aria-hidden="true">${c.icon}</svg>
+                  <span>${c.status}</span>
+                </span>
+              </div>
+            </a>
+          </li>
+        `).join('');
+      }
+
+      searchInput.addEventListener('input', (e) => {
+        renderResults(e.target.value);
+      });
+    })();
+  </script>
+</body></html>

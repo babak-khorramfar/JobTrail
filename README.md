@@ -1,4 +1,4 @@
-# JobTrail
+# ![JobTrail](assets/brand/jobtrail-logo.svg)
 
 Keep track of every job application — the company, what you sent, and what each
 interview taught you — entirely on your own machine.

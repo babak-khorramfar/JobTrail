@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Acme GmbH — JobTrail</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1F6F5C",
+            "background-light": "#f6f8f7",
+            "background-dark": "#131f1c",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-stone-900 font-display antialiased min-h-screen flex flex-col selection:bg-primary/15 selection:text-primary">
+<!-- TopNavBar -->
+<header class="w-full bg-background-light border-b border-stone-200/80">
+<div class="flex justify-between items-center w-full max-w-4xl mx-auto px-4 sm:px-6 py-3">
+<a class="font-display text-xl font-bold tracking-tight text-stone-900 min-h-[44px] inline-flex items-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-light transition-colors motion-reduce:transition-none" href="#">
+        JobTrail
+      </a>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] text-sm font-medium text-primary bg-transparent hover:bg-stone-200/60 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-light transition-colors motion-reduce:transition-none" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span>
+<span>New application</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="mb-6">
+<ol class="flex items-center gap-2 text-sm text-stone-600">
+<li>
+<a class="hover:text-stone-900 underline-offset-4 hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-light py-1" href="#">
+            Companies
+          </a>
+</li>
+<li aria-hidden="true" class="text-stone-400 select-none">/</li>
+<li aria-current="page" class="font-medium text-stone-900">
+          Acme GmbH
+        </li>
+</ol>
+</nav>
+<!-- Company Header -->
+<section aria-labelledby="company-heading" class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-stone-200/80">
+<div>
+<h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-stone-900" id="company-heading">
+          Acme GmbH
+        </h1>
+<p class="mt-1.5 text-base text-stone-600">
+          2 applications
+        </p>
+</div>
+<div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-semibold text-stone-50 bg-primary hover:bg-primary/90 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-light transition-colors motion-reduce:transition-none w-full sm:w-auto" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span>
+<span>New application at Acme</span>
+</button>
+</div>
+</section>
+<!-- Amber Attention Banner -->
+<div class="mt-6 flex items-start sm:items-center gap-3 px-4 py-3.5 rounded-lg bg-amber-50 border border-amber-200/90 text-amber-950" role="status">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-amber-700 shrink-0 mt-0.5 sm:mt-0">schedule</span>
+<p class="text-sm sm:text-base leading-relaxed">
+        You applied here 3 weeks ago — <span class="font-medium">Backend Engineer</span> is still in Screening.
+      </p>
+</div>
+<!-- Applications Table -->
+<section aria-labelledby="applications-heading" class="mt-8">
+<h2 class="sr-only" id="applications-heading">Applications at Acme GmbH</h2>
+<div class="overflow-x-auto -mx-4 sm:mx-0">
+<div class="inline-block min-w-full align-middle px-4 sm:px-0">
+<table class="min-w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-stone-200 text-xs font-semibold uppercase tracking-wider text-stone-600">
+<th class="py-3 pr-4" scope="col">Role</th>
+<th class="py-3 px-4" scope="col">Applied</th>
+<th class="py-3 px-4" scope="col">Status</th>
+<th class="py-3 px-4" scope="col">Last change</th>
+<th class="py-3 pl-4 text-right" scope="col">Meetings</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-stone-200/80 text-sm sm:text-base">
+<!-- Row 1: Screening -->
+<tr aria-label="Backend Engineer, applied 12 Nov, status Screening" class="group cursor-pointer hover:bg-stone-200/50 focus-visible:outline-none focus-visible:bg-stone-200/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary transition-colors motion-reduce:transition-none" onclick="window.location.href='#backend-engineer'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='#backend-engineer';}" role="link" tabindex="0">
+<td class="py-4 pr-4 font-semibold text-stone-900 group-hover:text-primary transition-colors motion-reduce:transition-none">
+                  Backend Engineer
+                </td>
+<td class="py-4 px-4 text-stone-700 whitespace-nowrap">
+                  12 Nov
+                </td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100/90 text-amber-900 border border-amber-300/70">
+<span aria-hidden="true" class="material-symbols-outlined text-[14px] text-amber-700">radio_button_checked</span>
+<span>Screening</span>
+</span>
+</td>
+<td class="py-4 px-4 text-stone-700 whitespace-nowrap">
+                  4 Dec
+                </td>
+<td class="py-4 pl-4 text-right text-stone-700 whitespace-nowrap">
+                  1 meeting
+                </td>
+</tr>
+<!-- Row 2: Rejected (muted but maintains AA contrast) -->
+<tr aria-label="Platform Engineer, applied 3 Mar 2024, status Rejected" class="group cursor-pointer hover:bg-stone-200/50 focus-visible:outline-none focus-visible:bg-stone-200/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary transition-colors motion-reduce:transition-none text-stone-600" onclick="window.location.href='#platform-engineer'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='#platform-engineer';}" role="link" tabindex="0">
+<td class="py-4 pr-4 font-medium text-stone-700 group-hover:text-stone-900 transition-colors motion-reduce:transition-none">
+                  Platform Engineer
+                </td>
+<td class="py-4 px-4 whitespace-nowrap">
+                  3 Mar 2024
+                </td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-stone-200/80 text-stone-700 border border-stone-300/80">
+<span aria-hidden="true" class="material-symbols-outlined text-[14px] text-stone-600">close</span>
+<span>Rejected</span>
+</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+                  20 Mar 2024
+                </td>
+<td class="py-4 pl-4 text-right whitespace-nowrap">
+                  3 meetings
+                </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Empty-state Example Section -->
+<section aria-labelledby="empty-state-heading" class="mt-12 pt-8 border-t border-stone-200/80">
+<div class="rounded-lg border border-dashed border-stone-300 bg-stone-100/60 px-6 py-8 text-center max-w-xl mx-auto">
+<span aria-hidden="true" class="material-symbols-outlined text-[28px] text-stone-600 mb-2">description</span>
+<h3 class="text-base font-semibold text-stone-900" id="empty-state-heading">
+          No applications yet at this company
+        </h3>
+<p class="mt-1.5 text-sm text-stone-600 max-w-md mx-auto leading-relaxed">
+          Keep track of roles, interview notes, and follow-up dates for this company in one place.
+        </p>
+<div class="mt-5">
+<button class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] text-sm font-medium text-primary bg-background-light border border-stone-300 hover:bg-stone-200/60 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-stone-100 transition-colors motion-reduce:transition-none" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span>
+<span>Add first application</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-background-light border-t border-stone-200/80 mt-auto">
+<div class="flex justify-between items-center w-full max-w-4xl mx-auto px-4 sm:px-6 py-6">
+<p class="text-sm text-stone-600">
+        Saved on this computer. No account, no network.
+      </p>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="64" viewBox="0 0 216 64" role="img" aria-labelledby="title">
+  <title id="title">JobTrail</title>
+  <style>
+    .wordmark { fill: #131F1C; }
+    @media (prefers-color-scheme: dark) {
+      .wordmark { fill: #FAF7ED; }
+    }
+  </style>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#1F6F5C"/>
+  <path d="M29 19h15v19a12 12 0 0 1-20 9" fill="none" stroke="#FAF7ED" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="19" cy="36" r="4" fill="#FAF7ED"/>
+  <text class="wordmark" x="76" y="45" font-family="system-ui, sans-serif" font-size="36" font-weight="700" letter-spacing="-1.2">JobTrail</text>
+</svg>
