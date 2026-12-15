@@ -1,0 +1,65 @@
+# Contributing to JobTrail
+
+Thanks for helping! This guide covers how work is planned, how to set up, and how
+to get a change merged.
+
+## Ground rules
+
+JobTrail has four invariants. A change that breaks one will not be merged:
+
+1. **Local only** — user data never leaves the user's machine.
+2. **No account, no network** — no sign-in, no outgoing requests, no telemetry,
+   no remote fonts or assets.
+3. **Sent means unchanged** — stored documents are kept byte-for-byte.
+4. **Data apart from code** — user data (`data/`) is never tracked by Git.
+
+## Where work comes from
+
+- **Issues** are the to-do list. Comment on one before you start so nobody
+  duplicates work. New here? Pick a [`good first issue`](https://github.com/kalagar/JobTrail/labels/good%20first%20issue).
+- **Specs** live in `_bmad-output/` (epics, stories, architecture decisions).
+  Read the story your issue links to — its acceptance criteria are the definition of done.
+- **Not sure / new idea?** Open a [Discussion](https://github.com/kalagar/JobTrail/discussions)
+  first. Large changes without prior agreement may be declined.
+
+## Setup
+
+Requires Node.js 22+.
+
+```bash
+git clone https://github.com/<you>/JobTrail.git
+cd JobTrail
+npm install
+npm run dev
+npm test
+```
+
+## Making a change
+
+1. Fork the repo and create a branch from `main`:
+   `feat/<short-name>`, `fix/<short-name>`, `docs/<short-name>` or `chore/<short-name>`.
+2. Keep the change focused — one issue per pull request.
+3. Add or update tests for logic you change (Vitest).
+4. Write commits in the imperative mood: `Add company search`, not `Added…`.
+5. Open a pull request against `main`, fill in the template, and link the issue
+   (`Closes #123`).
+
+`main` is protected: every change goes through a pull request, history is kept
+linear (squash or rebase merge), and merged branches are deleted automatically.
+
+## Reporting bugs and requesting features
+
+Use the [issue forms](https://github.com/kalagar/JobTrail/issues/new/choose).
+Never include your own application data, documents or personal details in an issue.
+
+Security problems: do **not** open a public issue — follow [SECURITY.md](SECURITY.md).
+
+## AI-assisted contributions
+
+Using AI tools is fine. You are responsible for every line you submit: read it,
+test it, and be able to explain it in review.
+
+## License
+
+By contributing, you agree that your contributions are licensed under the
+[MIT License](LICENSE).
