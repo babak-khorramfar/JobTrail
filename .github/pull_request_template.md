@@ -2,7 +2,11 @@
 
 <!-- What does this change and why? -->
 
-Closes #
+<!-- Use "Closes #123" for the issue this PR completes. Use "Refs #123" for partial work. -->
+
+## BMAD context
+
+<!-- If this PR belongs to a BMAD story, link the parent story issue or spec and list the criteria this PR covers. -->
 
 ## How to test
 
@@ -10,8 +14,8 @@ Closes #
 
 ## Checklist
 
-- [ ] Linked to an issue, and the story's acceptance criteria are met
-- [ ] Tests added or updated, and `npm test` passes
+- [ ] Linked the issue and checked the acceptance criteria this PR covers
+- [ ] Ran the relevant checks and listed the results above
 - [ ] No outgoing network requests, telemetry or remote assets added
 - [ ] No user data, documents or secrets committed
 - [ ] Docs updated if behaviour changed

@@ -15,16 +15,20 @@ JobTrail has four invariants. A change that breaks one will not be merged:
 
 ## Where work comes from
 
-- **Issues** are the to-do list. Comment on one before you start so nobody
-  duplicates work. New here? Pick a [`good first issue`](https://github.com/kalagar/JobTrail/labels/good%20first%20issue).
-- **Specs** live in `_bmad-output/` (epics, stories, architecture decisions).
-  Read the story your issue links to — its acceptance criteria are the definition of done.
+- **Issues** track tasks, owners, and progress. Comment before you start and
+  check the issue's dependencies. New here? Look for a
+  [`good first issue`](https://github.com/kalagar/JobTrail/labels/good%20first%20issue).
+- **BMAD specs** describe what a story must deliver. Read the issue and its
+  parent story. The [team workflow](docs/bmad.md) shows where to find them and
+  how to use the optional BMAD skills.
 - **Not sure / new idea?** Open a [Discussion](https://github.com/kalagar/JobTrail/discussions)
   first. Large changes without prior agreement may be declined.
 
 ## Setup
 
-Requires Node.js 22+.
+The app setup below requires Node.js 22+ and the scaffold from
+[#9](https://github.com/kalagar/JobTrail/issues/9). Check for `package.json`
+before running the npm commands.
 
 ```bash
 git clone https://github.com/<you>/JobTrail.git
@@ -42,7 +46,8 @@ npm test
 3. Add or update tests for logic you change (Vitest).
 4. Write commits in the imperative mood: `Add company search`, not `Added…`.
 5. Open a pull request against `master`, fill in the template, and link the issue
-   (`Closes #123`).
+   (`Closes #123`). For a task under a story, also link the parent story or
+   spec, and show how you checked the criteria covered by your change.
 
 `master` is protected: every change goes through a pull request, history is kept
 linear (squash or rebase merge), and merged branches are deleted automatically.
