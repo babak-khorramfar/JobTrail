@@ -3,3 +3,17 @@
 .agents/
 .claude/skills/
 .context/
+
+# Next.js
+.next/
+out/
+node_modules/
+npm-debug.log*
+tsconfig.tsbuildinfo
+
+# Local data (AD-4 — must never be tracked)
+data/
+
+# Env
+.env.local
+.env.*.local
