@@ -4,16 +4,18 @@
 .claude/skills/
 .context/
 
-# Next.js
-.next/
-out/
-node_modules/
-npm-debug.log*
-tsconfig.tsbuildinfo
-
 # Local data (AD-4 — must never be tracked)
 data/
 
-# Env
-.env.local
-.env.*.local
+# Env — NEXT_TELEMETRY_DISABLED set in npm scripts instead
+.env
+.env.*
+
+# Node
+node_modules/
+
+# Next.js
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts

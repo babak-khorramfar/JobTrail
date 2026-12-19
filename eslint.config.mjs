@@ -1,6 +1,22 @@
 import js from '@eslint/js'
+import tsParser from '@typescript-eslint/parser'
 
 export default [
+  js.configs.recommended,
+  {
+    files: ['src/**/*.ts', 'src/**/*.tsx', 'tests/**/*.ts'],
+    languageOptions: {
+      parser: tsParser,
+      parserOptions: {
+        ecmaVersion: 'latest',
+        sourceType: 'module',
+      },
+    },
+    rules: {
+      'no-unused-vars': 'off',
+      'no-undef': 'off',
+    },
+  },
   {
     ignores: [
       '.next/**',
@@ -12,15 +28,5 @@ export default [
       '_bmad/**',
       '_bmad-output/**',
     ],
-  },
-  {
-    // Only lint our own JS/MJS — TypeScript is covered by `npm run typecheck`
-    files: ['**/*.{js,mjs,cjs}'],
-    rules: {
-      ...js.configs.recommended.rules,
-    },
-    languageOptions: {
-      globals: { process: 'readonly', Buffer: 'readonly', console: 'readonly' },
-    },
   },
 ]
