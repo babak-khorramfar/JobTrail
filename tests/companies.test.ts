@@ -48,6 +48,27 @@ describe('searchCompanies', () => {
     expect(names('a'.repeat(50_000))).toEqual([])
   })
 
+  it.each([
+    ['Αθήνα ΟΣ', 'οσ'],
+    ['МОСКВА', 'моск'],
+    ['Київ', 'КИЇВ'],
+    ['École', 'e\u0301co'],
+    ['ᎠᎡ', 'ꭰꭱ'],
+    ['𐐀𐐁', '𐐨𐐩'],
+    ['شرکت آبی', 'آبی'],
+    ['شركة النور', 'النور'],
+    ['東京商事', '東京'],
+    ['北京科技', '科技'],
+    ['한국', '한'],
+    ['भारत', 'भारत'],
+    ['กรุงเทพ', 'เทพ'],
+    ['חברה', 'חבר'],
+    ['🌍 Labs', '🌍 lab'],
+  ])('matches %s using the Unicode query %s', (stored, query) => {
+    getDb(dir).prepare('INSERT INTO companies (name) VALUES (?)').run(stored)
+    expect(names(query)).toEqual([stored])
+  })
+
   it('trims surrounding whitespace', () => {
     expect(names('  BETA ')).toEqual(['Beta Ltd'])
   })
