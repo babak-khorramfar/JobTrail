@@ -69,8 +69,8 @@ export function getDb(dataDir: string): Database.Database {
   db.pragma('journal_mode = WAL')
   db.pragma('foreign_keys = ON')
   // SQLite's built-in LIKE and NOCASE only fold ASCII letters.
-  db.function('company_search_key', { deterministic: true }, value =>
-    companySearchKey(String(value))
+  db.function('company_search_key', { deterministic: true }, (value) =>
+    companySearchKey(String(value)),
   )
   applySchema(db)
 

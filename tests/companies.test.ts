@@ -20,7 +20,7 @@ describe('searchCompanies', () => {
   })
 
   function names(text: string) {
-    return searchCompanies(getDb(dir), text).map(company => company.name)
+    return searchCompanies(getDb(dir), text).map((company) => company.name)
   }
 
   it('matches anywhere regardless of case and orders by name', () => {
@@ -52,7 +52,7 @@ describe('searchCompanies', () => {
     expect(names('  BETA ')).toEqual(['Beta Ltd'])
   })
 
-  it.each(['%', '_', '!'])('matches a literal %s', symbol => {
+  it.each(['%', '_', '!'])('matches a literal %s', (symbol) => {
     const name = `A${symbol}B`
     getDb(dir).prepare('INSERT INTO companies (name) VALUES (?)').run(name)
     expect(names(symbol)).toEqual([name])
