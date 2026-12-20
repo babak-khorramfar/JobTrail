@@ -41,3 +41,48 @@
     --space-section: 32px;
   }
 }
+
+.primary-action {
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  padding: var(--space-tight) var(--space-field);
+  border-radius: var(--radius-control);
+  background: var(--pine);
+  color: var(--surface);
+  font-size: var(--text-label);
+  font-weight: 700;
+}
+.primary-action:hover {
+  text-decoration: underline;
+}
+.primary-action:focus-visible,
+.field > :focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+.field {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-label);
+  font-weight: 500;
+  font-size: var(--text-label);
+}
+.field > :is(input, select, textarea),
+.new-application .salary input,
+.new-application .file-picker,
+.new-application .actions a {
+  min-width: 0;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  padding: 10px var(--space-control);
+  min-height: 48px;
+  font: inherit;
+  font-weight: 400;
+  font-size: var(--text-body);
+}
+.field ::placeholder {
+  color: var(--muted);
+}

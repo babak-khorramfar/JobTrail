@@ -84,40 +84,15 @@ body:has(.new-application) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-tight);
   }
-  fieldset,
-  label {
+  fieldset {
     min-width: 0;
   }
-  label,
   legend {
     font-size: var(--text-label);
     font-weight: 500;
-  }
-  label {
-    display: grid;
-    gap: var(--space-label);
-  }
-  legend {
     margin-bottom: var(--space-label);
   }
-  input,
-  select,
-  textarea,
-  .file-picker,
-  .actions > * {
-    min-width: 0;
-    width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-control);
-    padding: 10px var(--space-control);
-    min-height: 48px;
-    font: inherit;
-    font-weight: 400;
-    font-size: var(--text-body);
-  }
-
-  ::placeholder,
+  .salary ::placeholder,
   small {
     color: var(--muted);
   }
@@ -167,21 +142,18 @@ body:has(.new-application) {
     gap: var(--space-control);
   }
   .actions > * {
-    display: grid;
-    place-items: center;
     min-height: 52px;
-    font-weight: 500;
+    font-size: var(--text-body);
   }
   .actions a {
+    display: grid;
+    place-items: center;
+    font-weight: 500;
     width: 104px;
     background: transparent;
   }
   .actions button {
     flex: 1;
-    background: var(--pine);
-    color: var(--surface);
-    border-color: var(--pine);
-    font-weight: 700;
   }
   a:hover,
   button:hover,

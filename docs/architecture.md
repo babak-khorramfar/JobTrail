@@ -16,7 +16,7 @@ behind the stack, the
 | Storage | [`src/lib/`](../src/lib) | Database, files and the rules for saved data |
 | Tests | [`tests/`](../tests) | Vitest, against a temporary data folder |
 
-`src/components/` does not exist yet. Create it with the first shared component.
+See [shared controls](design-system.md#shared-controls) for examples.
 
 Within storage:
 

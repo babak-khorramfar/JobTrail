@@ -1,3 +1,4 @@
+import { Field, PrimaryAction } from '@/components/ui/controls'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getApplication } from '@/lib/applications'
@@ -70,25 +71,18 @@ export default async function ApplicationDetailPage({
         <form
           method="POST"
           action={`/api/applications/${app.id}/status`}
-          className="flex items-center gap-3"
+          className="flex items-end gap-3"
         >
-          <select
-            name="status"
-            defaultValue={app.status}
-            className="rounded border border-stone-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-700"
-          >
-            {STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {s.charAt(0).toUpperCase() + s.slice(1)}
-              </option>
-            ))}
-          </select>
-          <button
-            type="submit"
-            className="rounded bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"
-          >
-            Update
-          </button>
+          <Field label="Status">
+            <select name="status" defaultValue={app.status}>
+              {STATUSES.map((s) => (
+                <option key={s} value={s}>
+                  {s.charAt(0).toUpperCase() + s.slice(1)}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <PrimaryAction>Update</PrimaryAction>
         </form>
 
         {app.status_history.length > 0 && (

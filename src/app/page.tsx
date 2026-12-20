@@ -1,3 +1,4 @@
+import { PrimaryAction } from '@/components/ui/controls'
 import Link from 'next/link'
 import { listApplications } from '@/lib/applications'
 import { getDataDir } from '@/lib/data-dir'
@@ -18,12 +19,7 @@ export default function HomePage() {
     <div>
       <div className="mb-8 flex items-center justify-between">
         <h1 className="text-2xl font-bold tracking-tight text-stone-900">Applications</h1>
-        <Link
-          href="/applications/new"
-          className="rounded bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-700 focus:ring-offset-2"
-        >
-          New application
-        </Link>
+        <PrimaryAction href="/applications/new">New application</PrimaryAction>
       </div>
 
       {applications.length === 0 ? (

@@ -104,3 +104,16 @@ error in Figma are examples, not permanent content.
 3. In browser tools, temporarily set `--pine` to `#123456` on the root.
    Check the Home link, file picker and Save button together. Reload to
    undo the change. Check keyboard focus, contrast and both widths again.
+
+### Shared controls
+
+Use [Field and PrimaryAction](../src/components/ui/controls.tsx) on forms.
+
+- Give `Field` a visible label and one input, select or textarea. Keep the
+  name, type, placeholder, required flag and current value on the control.
+  The page supplies status text and options.
+- Use `PrimaryAction` with `href` for navigation and without it to submit
+  the form. Hover underlines the text. Keyboard focus shows a pine outline
+  on actions and fields.
+- The browser checks required fields and URLs. After a failed save, the
+  page shows the server message in an alert above the form.
