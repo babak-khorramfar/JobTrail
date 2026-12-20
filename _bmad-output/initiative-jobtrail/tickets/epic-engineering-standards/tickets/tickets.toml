@@ -1,0 +1,181 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Configure ESLint and Prettier"
+description = "Contributors can format code and catch common errors before review."
+verify = "Run format twice on a clean install. The second pass changes nothing. A temporary unused import and a formatting error fail their own checks."
+covers = ["E02-REQ-01"]
+invariants = ["INV-1","INV-2","INV-3","INV-4"]
+context = ["eslint.config.mjs","package.json"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Standardize local checks and CI"
+description = "Contributors can reproduce the required GitHub checks locally."
+verify = "Run the command from a clean checkout and compare the PR log. A temporary format error fails both runs. Removing it restores green checks."
+covers = ["E02-REQ-02"]
+invariants = ["INV-1","INV-2","INV-3","INV-4"]
+context = [".github/workflows/ci.yml","package.json","CONTRIBUTING.md"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Define coding and architecture standards"
+description = "Contributors can tell where code belongs and which imports are safe."
+verify = "Check one allowed import and one forbidden storage import in shared UI. Only the forbidden example fails lint. Check all guide links."
+covers = ["E02-REQ-03"]
+invariants = ["INV-1","INV-2","INV-3","INV-4"]
+context = ["src/app/page.tsx","src/lib/applications.ts","eslint.config.mjs"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Improve AI agent instructions"
+description = "AI tools follow one set of rules for scope, code, privacy and review."
+verify = "Walk through a sample UI issue with a missing design. Each guide leads to the same stop for clarification and the same checks."
+covers = ["E02-REQ-04"]
+invariants = ["INV-1","INV-2","INV-3","INV-4"]
+context = ["AGENTS.md","CONTRIBUTING.md","docs/bmad.md"]
+after = [2,3]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Publish approved design references"
+description = "Contributors can find the approved screen without editing Figma or needing an AI plugin."
+verify = "Open each link signed out and confirm view access without editing. Disconnect and find one approved image for each screen in the checkout."
+covers = ["E02-REQ-05"]
+invariants = ["INV-1","INV-2","INV-3","INV-4"]
+context = ["resources/stitch_jobtrail_application_tracking_demo/jobtrail_field_notes/DESIGN.md","README.md","CONTRIBUTING.md"]
+after = []
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Define design tokens"
+description = "Developers can use approved design values by name."
+verify = "Compare the sample screen with its approved frame at mobile and desktop widths. Change one token locally and confirm its uses update together."
+covers = ["E02-REQ-06"]
+invariants = ["INV-1","INV-2","INV-3","INV-4"]
+context = ["tailwind.config.ts","src/app/globals.css","resources/stitch_jobtrail_application_tracking_demo/jobtrail_field_notes/DESIGN.md"]
+after = [5]
+hitl = true
+risk = "low"
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "Build shared UI components"
+description = "Developers can reuse accessible controls across application screens."
+verify = "Use the keyboard to open and submit a fake application. Check errors and success on phone and desktop layouts against approved screenshots."
+covers = ["E02-REQ-07"]
+invariants = ["INV-1","INV-2","INV-3","INV-4"]
+context = ["src/app/page.tsx","src/app/applications/new/page.tsx","resources/stitch_jobtrail_application_tracking_demo/jobtrail_field_notes/DESIGN.md"]
+after = [6,3]
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "Improve PR and issue templates"
+description = "Reviewers can see the design, scope and checks for each change."
+verify = "Preview a UI request and a docs-only PR. Verify both render, links work and the docs change requires no screenshot."
+covers = ["E02-REQ-08"]
+invariants = ["INV-1","INV-2","INV-3","INV-4"]
+context = [".github/pull_request_template.md",".github/ISSUE_TEMPLATE/feature_request.yml","AGENTS.md"]
+after = [4,5]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "Add end-to-end tests"
+description = "A contributor can test the application workflow without touching real data."
+verify = "Run twice from clean fixtures. Check a temporary external request fails before it leaves the browser and verify the normal run leaves user data unchanged."
+covers = ["E02-REQ-09"]
+invariants = ["INV-1","INV-2","INV-3","INV-4"]
+context = ["tests/storage.test.ts","src/lib/data-dir.ts",".github/workflows/ci.yml"]
+after = [2]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 10
+type = "story"
+title = "Add accessibility checks"
+description = "Reviewers can detect accessibility problems in core flows."
+verify = "Remove the accessible name of a test control temporarily. Verify the check reports it, restore it and complete the keyboard flow."
+covers = ["E02-REQ-10"]
+invariants = ["INV-1","INV-2","INV-3","INV-4"]
+context = ["src/app/page.tsx","src/app/applications/new/page.tsx",".github/workflows/ci.yml","resources/stitch_jobtrail_application_tracking_demo/jobtrail_field_notes/DESIGN.md"]
+after = [7,9]
+hitl = true
+risk = "low"
+refine = true
+
+[[entry]]
+id = 11
+type = "story"
+title = "Add visual regression tests"
+description = "Reviewers can see unintended layout changes before merge."
+verify = "Run twice without changes and see no diff. A temporary spacing change fails and shows the right area. Revert it and pass again."
+covers = ["E02-REQ-11"]
+invariants = ["INV-1","INV-2","INV-3","INV-4"]
+context = ["src/app/page.tsx",".github/workflows/ci.yml","resources/stitch_jobtrail_application_tracking_demo/jobtrail_field_notes/DESIGN.md"]
+after = [7,9]
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 12
+type = "story"
+title = "Add Storybook when needed"
+description = "The maintainer can decide when a component catalog is worth maintaining."
+verify = "Review the recorded decision. For deferral verify no package changes. For adoption build and open the examples offline with no production dependency on Storybook."
+covers = ["E02-REQ-12"]
+invariants = ["INV-1","INV-2","INV-3","INV-4"]
+context = ["package.json","tailwind.config.ts","resources/stitch_jobtrail_application_tracking_demo/jobtrail_field_notes/DESIGN.md"]
+after = [7]
+hitl = true
+risk = "low"
+refine = true
+
+[[entry]]
+id = 13
+type = "story"
+title = "Automate dependency updates"
+description = "The maintainer can review small dependency updates through the normal PR process."
+verify = "Check the config with GitHub and inspect a run or update PR. Verify the schedule, update groups and existing merge checks."
+covers = ["E02-REQ-13"]
+invariants = ["INV-1","INV-2","INV-3","INV-4"]
+context = [".github/workflows/ci.yml","package.json"]
+after = [2]
+hitl = true
+risk = "medium"
+refine = true
