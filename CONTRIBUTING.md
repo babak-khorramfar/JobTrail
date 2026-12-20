@@ -26,6 +26,8 @@ JobTrail has four invariants. A change that breaks one will not be merged:
 
 ## Code guides
 
+- [Design references](docs/design-system.md): approved screens, how to update
+  them and what to do when they conflict.
 - [Architecture](docs/architecture.md): where code belongs and which imports are safe.
 - [Coding standards](docs/coding-standards.md): names, reuse, validation, errors and tests.
 

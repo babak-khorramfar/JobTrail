@@ -30,6 +30,8 @@ Your data lives in `./data/` (git-ignored). Set `JOBTRAIL_DATA_DIR` to use anoth
 
 ## Contributing
 
+See the [approved screen designs](docs/design-system.md).
+
 Contributions are welcome — start with [CONTRIBUTING.md](CONTRIBUTING.md) and look
 for issues labelled [`good first issue`](https://github.com/kalagar/JobTrail/labels/good%20first%20issue).
 Questions and ideas go to [Discussions](https://github.com/kalagar/JobTrail/discussions).
