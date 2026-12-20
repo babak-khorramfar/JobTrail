@@ -2,6 +2,8 @@
 
 These instructions apply across the repository.
 
+Use the GitHub CLI (`gh`) for GitHub tasks. Never use the Codex GitHub connector for JobTrail.
+
 ## Before changing code
 
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [BMAD team workflow](docs/bmad.md).

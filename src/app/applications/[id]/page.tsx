@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getApplication } from '@/lib/applications'
 import { getDataDir } from '@/lib/data-dir'
@@ -36,9 +37,9 @@ export default async function ApplicationDetailPage({
             </a>
           )}
         </div>
-        <a href="/" className="text-sm text-stone-400 hover:text-stone-600">
+        <Link href="/" className="text-sm text-stone-400 hover:text-stone-600">
           ← Back
-        </a>
+        </Link>
       </div>
 
       {/* Key details */}
@@ -132,7 +133,7 @@ export default async function ApplicationDetailPage({
               <li key={doc.id} className="flex items-center gap-4 py-2.5">
                 <a
                   href={`/api/documents/${doc.id}`}
-                  className="font-medium text-green-700 hover:underline text-sm"
+                  className="text-sm font-medium text-green-700 hover:underline"
                   download
                 >
                   {doc.original_name}

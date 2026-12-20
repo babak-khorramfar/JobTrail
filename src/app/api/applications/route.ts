@@ -12,8 +12,9 @@ export async function POST(request: NextRequest) {
     return Response.redirect(url.toString(), 303)
   }
 
-  const files = (formData.getAll('documents') as unknown[])
-    .filter((f): f is File => f instanceof File && f.size > 0)
+  const files = (formData.getAll('documents') as unknown[]).filter(
+    (f): f is File => f instanceof File && f.size > 0,
+  )
 
   try {
     const appId = await saveApplication(getDataDir(), {

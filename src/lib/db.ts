@@ -11,14 +11,17 @@ function cache(): Map<string, Database.Database> {
 }
 
 function applySchema(db: Database.Database): void {
-  db.prepare(`CREATE TABLE IF NOT EXISTS companies (
+  db.prepare(
+    `CREATE TABLE IF NOT EXISTS companies (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     name       TEXT NOT NULL,
     created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
     UNIQUE (name COLLATE NOCASE)
-  )`).run()
+  )`,
+  ).run()
 
-  db.prepare(`CREATE TABLE IF NOT EXISTS applications (
+  db.prepare(
+    `CREATE TABLE IF NOT EXISTS applications (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,
     company_id      INTEGER NOT NULL REFERENCES companies(id),
     posting_url     TEXT,
@@ -29,16 +32,20 @@ function applySchema(db: Database.Database): void {
     salary_range    TEXT,
     work_location   TEXT,
     created_at      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
-  )`).run()
+  )`,
+  ).run()
 
-  db.prepare(`CREATE TABLE IF NOT EXISTS status_changes (
+  db.prepare(
+    `CREATE TABLE IF NOT EXISTS status_changes (
     id             INTEGER PRIMARY KEY AUTOINCREMENT,
     application_id INTEGER NOT NULL REFERENCES applications(id),
     status         TEXT NOT NULL,
     changed_at     TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
-  )`).run()
+  )`,
+  ).run()
 
-  db.prepare(`CREATE TABLE IF NOT EXISTS documents (
+  db.prepare(
+    `CREATE TABLE IF NOT EXISTS documents (
     id             INTEGER PRIMARY KEY AUTOINCREMENT,
     application_id INTEGER NOT NULL REFERENCES applications(id),
     stored_id      TEXT NOT NULL UNIQUE,
@@ -47,7 +54,8 @@ function applySchema(db: Database.Database): void {
     size           INTEGER NOT NULL,
     sha256         TEXT NOT NULL,
     created_at     TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
-  )`).run()
+  )`,
+  ).run()
 }
 
 export function getDb(dataDir: string): Database.Database {

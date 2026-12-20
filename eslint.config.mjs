@@ -1,25 +1,28 @@
 import js from '@eslint/js'
-import tsParser from '@typescript-eslint/parser'
+import nextVitals from 'eslint-config-next/core-web-vitals'
+import nextTs from 'eslint-config-next/typescript'
+import prettier from 'eslint-config-prettier/flat'
 
 export default [
   js.configs.recommended,
+  ...nextVitals,
+  ...nextTs,
+  prettier,
   {
-    files: ['src/**/*.ts', 'src/**/*.tsx', 'tests/**/*.ts'],
-    languageOptions: {
-      parser: tsParser,
-      parserOptions: {
-        ecmaVersion: 'latest',
-        sourceType: 'module',
-      },
-    },
+    files: ['**/*.{ts,tsx}'],
     rules: {
-      'no-unused-vars': 'off',
-      'no-undef': 'off',
+      '@typescript-eslint/no-unused-vars': 'error',
+      '@typescript-eslint/no-explicit-any': 'error',
     },
   },
   {
     ignores: [
       '.next/**',
+      'out/**',
+      'coverage/**',
+      'resources/**',
+      'data/**',
+      'next-env.d.ts',
       'node_modules/**',
       '.agents/**',
       '.claude/**',

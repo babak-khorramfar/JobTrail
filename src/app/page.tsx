@@ -16,31 +16,31 @@ export default function HomePage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="mb-8 flex items-center justify-between">
         <h1 className="text-2xl font-bold tracking-tight text-stone-900">Applications</h1>
         <Link
           href="/applications/new"
-          className="bg-green-700 hover:bg-green-800 text-white text-sm font-medium px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-green-700 focus:ring-offset-2"
+          className="rounded bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-700 focus:ring-offset-2"
         >
           New application
         </Link>
       </div>
 
       {applications.length === 0 ? (
-        <div className="text-center py-16 text-stone-400">
+        <div className="py-16 text-center text-stone-400">
           <p className="mb-3 text-base">No applications yet.</p>
-          <Link href="/applications/new" className="text-green-700 hover:underline text-sm">
+          <Link href="/applications/new" className="text-sm text-green-700 hover:underline">
             Add your first one →
           </Link>
         </div>
       ) : (
-        <table className="w-full text-sm border-collapse">
+        <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-b border-stone-200">
-              <th className="text-left pb-3 font-medium text-stone-500 pr-6">Company</th>
-              <th className="text-left pb-3 font-medium text-stone-500 pr-6">Status</th>
-              <th className="text-left pb-3 font-medium text-stone-500 pr-6">Applied</th>
-              <th className="text-left pb-3 font-medium text-stone-500">Posting</th>
+              <th className="pb-3 pr-6 text-left font-medium text-stone-500">Company</th>
+              <th className="pb-3 pr-6 text-left font-medium text-stone-500">Status</th>
+              <th className="pb-3 pr-6 text-left font-medium text-stone-500">Applied</th>
+              <th className="pb-3 text-left font-medium text-stone-500">Posting</th>
             </tr>
           </thead>
           <tbody>
@@ -59,9 +59,7 @@ export default function HomePage() {
                     {STATUS_LABEL[app.status] ?? app.status}
                   </span>
                 </td>
-                <td className="py-3 pr-6 text-stone-500 tabular-nums">
-                  {app.applied_date ?? '—'}
-                </td>
+                <td className="py-3 pr-6 tabular-nums text-stone-500">{app.applied_date ?? '—'}</td>
                 <td className="py-3">
                   {app.posting_url ? (
                     <a

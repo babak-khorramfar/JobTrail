@@ -51,7 +51,11 @@ export async function copyFilesToStorage(
     return results
   } catch (err) {
     for (const p of written) {
-      try { unlinkSync(p) } catch { /* ignore */ }
+      try {
+        unlinkSync(p)
+      } catch {
+        /* ignore */
+      }
     }
     throw err
   }
@@ -60,6 +64,10 @@ export async function copyFilesToStorage(
 export function deleteStoredFiles(dataDir: string, storedIds: string[]): void {
   const dir = uploadsDir(dataDir)
   for (const id of storedIds) {
-    try { unlinkSync(path.join(dir, id)) } catch { /* ignore */ }
+    try {
+      unlinkSync(path.join(dir, id))
+    } catch {
+      /* ignore */
+    }
   }
 }

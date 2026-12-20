@@ -12,7 +12,10 @@ function makeFile(name: string, content: Buffer, type = 'application/pdf'): File
     name,
     type,
     async arrayBuffer() {
-      return content.buffer.slice(content.byteOffset, content.byteOffset + content.byteLength) as ArrayBuffer
+      return content.buffer.slice(
+        content.byteOffset,
+        content.byteOffset + content.byteLength,
+      ) as ArrayBuffer
     },
   }
 }

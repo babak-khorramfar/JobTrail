@@ -1,7 +1,14 @@
 import { getDb } from './db'
 import { copyFilesToStorage, deleteStoredFiles, type FileLike } from './files'
 
-const VALID_STATUSES = ['applied', 'screening', 'interview', 'offer', 'rejected', 'ghosted'] as const
+const VALID_STATUSES = [
+  'applied',
+  'screening',
+  'interview',
+  'offer',
+  'rejected',
+  'ghosted',
+] as const
 export type Status = (typeof VALID_STATUSES)[number]
 
 function assertValidStatus(status: string): asserts status is Status {
@@ -74,29 +81,38 @@ export async function saveApplication(dataDir: string, input: ApplicationInput):
         company = { id: r.lastInsertRowid as number }
       }
 
-      const r = db.prepare(`
+      const r = db
+        .prepare(
+          `
         INSERT INTO applications
           (company_id, posting_url, applied_date, status, job_description, notes, salary_range, work_location)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-      `).run(
-        company.id,
-        input.posting_url || null,
-        input.applied_date || null,
-        status,
-        input.job_description || null,
-        input.notes || null,
-        input.salary_range || null,
-        input.work_location || null,
-      )
+      `,
+        )
+        .run(
+          company.id,
+          input.posting_url || null,
+          input.applied_date || null,
+          status,
+          input.job_description || null,
+          input.notes || null,
+          input.salary_range || null,
+          input.work_location || null,
+        )
       const appId = r.lastInsertRowid as number
 
-      db.prepare('INSERT INTO status_changes (application_id, status) VALUES (?, ?)').run(appId, status)
+      db.prepare('INSERT INTO status_changes (application_id, status) VALUES (?, ?)').run(
+        appId,
+        status,
+      )
 
       for (const f of fileData) {
-        db.prepare(`
+        db.prepare(
+          `
           INSERT INTO documents (application_id, stored_id, original_name, mime_type, size, sha256)
           VALUES (?, ?, ?, ?, ?, ?)
-        `).run(appId, f.storedId, f.originalName, f.mimeType, f.size, f.sha256)
+        `,
+        ).run(appId, f.storedId, f.originalName, f.mimeType, f.size, f.sha256)
       }
 
       return appId
@@ -104,7 +120,10 @@ export async function saveApplication(dataDir: string, input: ApplicationInput):
 
     return appId
   } catch (err) {
-    deleteStoredFiles(dataDir, fileData.map(f => f.storedId))
+    deleteStoredFiles(
+      dataDir,
+      fileData.map((f) => f.storedId),
+    )
     throw err
   }
 }
@@ -114,47 +133,79 @@ export function updateStatus(dataDir: string, appId: number, status: string): vo
   const db = getDb(dataDir)
   db.transaction(() => {
     db.prepare('UPDATE applications SET status = ? WHERE id = ?').run(status, appId)
-    db.prepare('INSERT INTO status_changes (application_id, status) VALUES (?, ?)').run(appId, status)
+    db.prepare('INSERT INTO status_changes (application_id, status) VALUES (?, ?)').run(
+      appId,
+      status,
+    )
   })()
 }
 
 export function listApplications(dataDir: string): ApplicationSummary[] {
   const db = getDb(dataDir)
-  return db.prepare<[], ApplicationSummary>(`
+  return db
+    .prepare<[], ApplicationSummary>(
+      `
     SELECT a.id, c.name AS company_name, a.posting_url, a.applied_date, a.status, a.created_at
     FROM applications a
     JOIN companies c ON c.id = a.company_id
     ORDER BY a.created_at DESC
-  `).all()
+  `,
+    )
+    .all()
 }
 
 export function getApplication(dataDir: string, appId: number): ApplicationDetail | null {
   const db = getDb(dataDir)
 
-  const row = db.prepare<[number], {
-    id: number; company_id: number; company_name: string
-    posting_url: string | null; applied_date: string | null; status: string
-    job_description: string | null; notes: string | null
-    salary_range: string | null; work_location: string | null; created_at: string
-  }>(`
+  const row = db
+    .prepare<
+      [number],
+      {
+        id: number
+        company_id: number
+        company_name: string
+        posting_url: string | null
+        applied_date: string | null
+        status: string
+        job_description: string | null
+        notes: string | null
+        salary_range: string | null
+        work_location: string | null
+        created_at: string
+      }
+    >(
+      `
     SELECT a.*, c.name AS company_name, c.id AS company_id
     FROM applications a
     JOIN companies c ON c.id = a.company_id
     WHERE a.id = ?
-  `).get(appId)
+  `,
+    )
+    .get(appId)
 
   if (!row) return null
 
-  const documents = db.prepare<[number], {
-    id: number; original_name: string; mime_type: string
-    size: number; sha256: string; stored_id: string
-  }>(
-    'SELECT id, original_name, mime_type, size, sha256, stored_id FROM documents WHERE application_id = ?'
-  ).all(appId)
+  const documents = db
+    .prepare<
+      [number],
+      {
+        id: number
+        original_name: string
+        mime_type: string
+        size: number
+        sha256: string
+        stored_id: string
+      }
+    >(
+      'SELECT id, original_name, mime_type, size, sha256, stored_id FROM documents WHERE application_id = ?',
+    )
+    .all(appId)
 
-  const status_history = db.prepare<[number], { status: string; changed_at: string }>(
-    'SELECT status, changed_at FROM status_changes WHERE application_id = ? ORDER BY changed_at'
-  ).all(appId)
+  const status_history = db
+    .prepare<[number], { status: string; changed_at: string }>(
+      'SELECT status, changed_at FROM status_changes WHERE application_id = ? ORDER BY changed_at',
+    )
+    .all(appId)
 
   return {
     id: row.id,

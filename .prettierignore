@@ -1,0 +1,13 @@
+.agents/
+.claude/
+.context/
+.next/
+out/
+coverage/
+next-env.d.ts
+_bmad/
+_bmad-output/
+resources/
+data/
+package-lock.json
+skills-lock.json

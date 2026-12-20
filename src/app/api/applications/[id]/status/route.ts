@@ -2,10 +2,7 @@ import { type NextRequest } from 'next/server'
 import { updateStatus } from '@/lib/applications'
 import { getDataDir } from '@/lib/data-dir'
 
-export async function POST(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> },
-) {
+export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const formData = await request.formData()
   const status = formData.get('status') as string
