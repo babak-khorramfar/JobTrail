@@ -10,6 +10,16 @@ These instructions apply across the repository.
 - Keep each change within the agreed scope. If a change needs a different scope,
   flag it for maintainer review before implementing it.
 
+## Issue first
+
+- Every PR needs a matching GitHub issue. Link it when opening a PR.
+- Before reviewing a PR, check its description and linked issues. If no
+  matching issue is linked, leave one friendly comment asking the author
+  to link an existing issue or open one first and link it. Skip the comment
+  if someone already asked. Wait for the link before reviewing. Leave the PR open.
+- For security problems, follow [SECURITY.md](SECURITY.md). Never ask for
+  private details in a public issue or comment.
+
 ## Product rules
 
 - Keep all user data on the user's computer. The app must work offline,
