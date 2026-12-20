@@ -26,6 +26,55 @@ Use the GitHub CLI (`gh`) for GitHub tasks. Never use the Codex GitHub connector
 - For security problems, follow [SECURITY.md](SECURITY.md). Never ask for
   private details in a public issue or comment.
 
+## Reviewing pull requests
+
+Every step is mandatory for every reviewer, human or AI, including review skills.
+
+1. Follow [Issue first](#issue-first). Read the PR description, linked issue,
+   acceptance criteria, parent story, review comments and unresolved threads.
+2. Fetch the latest `master` and the PR head, and record both commit SHAs:
+
+   ```bash
+   git fetch origin master pull/<PR>/head
+   git ls-remote origin refs/heads/master refs/pull/<PR>/head
+   ```
+
+3. Check for merge conflicts and whether the branch is behind `master`. Report
+   either one; the branch must be updated before merge.
+4. Test the PR combined with the latest `master` in a temporary worktree. Never
+   switch the user's branch or touch their working files. `npm ci` and the
+   checks run code from the PR, so first read its changes to dependencies,
+   scripts and config.
+
+   ```bash
+   dir=$(mktemp -d)
+   git worktree add --detach "$dir" <master-sha>
+   git -C "$dir" merge --no-commit --no-ff <head-sha>
+   git -C "$dir" diff --cached --check <master-sha>
+   (cd "$dir" && npm ci && npm run check)
+   ```
+
+   Run `npm ci` in every new worktree, and again if dependencies change. Always
+   run the complete `npm run check`; individual checks are not a substitute.
+
+5. Verify that `JobTrail CI` passed on GitHub for the recorded head SHA.
+6. Verify in the code that each earlier review finding is actually fixed.
+7. Do not approve if a required check is missing, skipped, failing or cannot be
+   run. Say which one and why.
+8. Run the `git ls-remote` command again immediately before approval. If either
+   SHA changed, start the verification again.
+9. Approve only the reviewed commit:
+
+   ```bash
+   gh api repos/kalagar/JobTrail/pulls/<PR>/reviews -f event=APPROVE -f commit_id=<head-sha>
+   ```
+
+10. Remove the worktree, also when a step fails:
+    `git worktree remove --force "$dir"`.
+
+Never use administrator bypass (`gh pr merge --admin` or "Merge without waiting
+for requirements") to get past failed, missing or outdated CI.
+
 ## Product rules
 
 - Keep all user data on the user's computer. The app must work offline,

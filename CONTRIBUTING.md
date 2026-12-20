@@ -75,6 +75,21 @@ Checks stop at the first failure. Fix that step and run the full check again.
 `master` is protected: every change goes through a pull request, history is kept
 linear (squash or rebase merge), and merged branches are deleted automatically.
 
+## Reviewing and merging
+
+Reviewers follow every step in
+[Reviewing pull requests](AGENTS.md#reviewing-pull-requests).
+
+Before merge, the branch must contain the latest `master` and `JobTrail CI` must
+pass on that commit. If `master` moves, update the branch (**Update branch**, or
+rebase and push) and wait for the new run. Review threads must be resolved.
+Nobody, including maintainers, can bypass these two rules.
+
+A pull request also needs a code owner's approval. A maintainer cannot approve
+their own, so once it is up to date and passing they may use administrator
+bypass to merge it (`gh pr merge <PR> --squash --admin`). Bypass works only
+through a pull request; direct pushes to `master` are blocked.
+
 ## Reporting bugs and requesting features
 
 Use the [issue forms](https://github.com/kalagar/JobTrail/issues/new/choose).
