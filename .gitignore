@@ -11,6 +11,9 @@ data/
 .env
 .env.*
 
+# Playwright
+test-results/
+
 # Node
 node_modules/
 

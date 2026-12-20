@@ -12,6 +12,9 @@ const STATUS_LABEL: Record<string, string> = {
   ghosted: 'Ghosted',
 }
 
+// Without this, `next build` freezes the list at build time.
+export const dynamic = 'force-dynamic'
+
 export default function HomePage() {
   const applications = listApplications(getDataDir())
 

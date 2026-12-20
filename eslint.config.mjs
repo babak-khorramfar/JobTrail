@@ -43,6 +43,7 @@ export default [
       '.next/**',
       'out/**',
       'coverage/**',
+      'test-results/**',
       'resources/**',
       'data/**',
       'next-env.d.ts',

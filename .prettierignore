@@ -4,6 +4,7 @@
 .next/
 out/
 coverage/
+test-results/
 next-env.d.ts
 _bmad/
 _bmad-output/

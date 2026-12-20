@@ -39,8 +39,14 @@ Use the latest Node.js 22 release to match JobTrail CI.
 git clone https://github.com/<you>/JobTrail.git
 cd JobTrail
 npm ci
+npx playwright install chromium
 npm run check
 ```
+
+The second command downloads the browser for the end-to-end tests. You need it
+once, and again after a Playwright update. On Linux, add `--with-deps` to also
+install system libraries. This download is for development only. The app itself
+never uses the network.
 
 Run `npm run dev` to start the app. Stop the dev server before running checks
 because the production build also writes to `.next/`.
@@ -58,8 +64,10 @@ Checks stop at the first failure. Fix that step and run the full check again.
 - **Lint and types** — Fix the reported file and line. Run `npm run lint`
   or `npm run typecheck` to check the fix.
 - **Tests** — Run `npm test` and compare the expected and actual results.
-- **Build** — Read the first build error. If you switched Node versions,
-  run `npm ci` again to reinstall the SQLite module.
+- **End-to-end tests** — This step builds the app and runs it in a browser. Run
+  `npm run test:e2e` to check the fix. For a build error, read the first one. If
+  you switched Node versions, run `npm ci` again to reinstall the SQLite module.
+  If the browser is missing, run `npx playwright install chromium`.
 
 ## Making a change
 

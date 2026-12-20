@@ -93,6 +93,12 @@ it('rejects an unknown status', async () => {
 For document handling, compare the stored bytes with the original bytes. See
 [`storage.test.ts`](../tests/storage.test.ts).
 
+Browser tests live in `tests/e2e/` and are named `*.e2e.ts`. Run them with
+`npm run test:e2e`. Import `test` from
+[`fixtures.ts`](../tests/e2e/fixtures.ts): it starts the built app with an empty
+data folder and its own port, and fails the test on any request that leaves the
+app.
+
 ## When to discuss first
 
 Comment on the issue, or open a

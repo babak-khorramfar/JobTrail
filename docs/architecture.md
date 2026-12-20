@@ -14,7 +14,7 @@ behind the stack, the
 | Route handlers | [`src/app/api/`](../src/app/api) | Read the request, validate it, call `src/lib`, return a response |
 | Shared UI | `src/components/` (controls go in `src/components/ui/`) | Render what it receives through props |
 | Storage | [`src/lib/`](../src/lib) | Database, files and the rules for saved data |
-| Tests | [`tests/`](../tests) | Vitest, against a temporary data folder |
+| Tests | [`tests/`](../tests) | Vitest, and Playwright in `tests/e2e/`, against a temporary data folder |
 
 See [shared controls](design-system.md#shared-controls) for examples.
 
