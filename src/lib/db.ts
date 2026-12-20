@@ -1,4 +1,5 @@
 import Database from 'better-sqlite3'
+import { companySearchKey } from './company-search-key'
 import { mkdirSync } from 'fs'
 import path from 'path'
 
@@ -67,6 +68,10 @@ export function getDb(dataDir: string): Database.Database {
   const db = new Database(path.join(dataDir, 'jobtrail.db'))
   db.pragma('journal_mode = WAL')
   db.pragma('foreign_keys = ON')
+  // SQLite's built-in LIKE and NOCASE only fold ASCII letters.
+  db.function('company_search_key', { deterministic: true }, value =>
+    companySearchKey(String(value))
+  )
   applySchema(db)
 
   c.set(dataDir, db)
