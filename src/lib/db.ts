@@ -59,6 +59,10 @@ export function getDb(dataDir: string): Database.Database {
   const db = new Database(path.join(dataDir, 'jobtrail.db'))
   db.pragma('journal_mode = WAL')
   db.pragma('foreign_keys = ON')
+  // SQLite's built-in LIKE and NOCASE only fold ASCII letters.
+  db.function('company_search_key', { deterministic: true }, value =>
+    String(value).normalize('NFC').toUpperCase()
+  )
   applySchema(db)
 
   c.set(dataDir, db)
