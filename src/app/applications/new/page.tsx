@@ -6,9 +6,9 @@ const inputCls =
 export default async function NewApplicationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>
+  searchParams: Promise<{ error?: string; company?: string | string[] }>
 }) {
-  const { error } = await searchParams
+  const { error, company } = await searchParams
 
   return (
     <div className="max-w-2xl">
@@ -35,7 +35,8 @@ export default async function NewApplicationPage({
           <label className="mb-1 block text-sm font-medium" htmlFor="company_name">
             Company <span className="text-red-500">*</span>
           </label>
-          <input id="company_name" name="company_name" required className={inputCls} />
+          <input id="company_name" name="company_name" required className={inputCls}
+            defaultValue={typeof company === 'string' ? company : ''} />
         </div>
 
         <div>
