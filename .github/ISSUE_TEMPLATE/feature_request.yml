@@ -2,6 +2,11 @@ name: Feature request
 description: Suggest an improvement or new capability.
 labels: ["enhancement", "triage"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        This request is public. Use fake data only. Leave out personal details, documents and secrets.
+        [Report security problems privately](https://github.com/kalagar/JobTrail/security/advisories/new).
   - type: textarea
     id: problem
     attributes:
@@ -12,9 +17,31 @@ body:
   - type: textarea
     id: solution
     attributes:
-      label: Proposed solution
+      label: Proposed solution and scope
+      description: What should change? What should stay the same?
     validations:
       required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Link any issues that must be finished first, or write "None".
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: List the steps to test each change and the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Design and states (UI changes only)
+      description: |
+        Link a Figma frame or give a local image path from the [design guide](https://github.com/kalagar/JobTrail/blob/master/docs/design-system.md).
+        List the states to show, such as empty, loading and error. Say if a design is missing.
   - type: textarea
     id: alternatives
     attributes:

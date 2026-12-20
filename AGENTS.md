@@ -12,7 +12,7 @@ Use the GitHub CLI (`gh`) for GitHub tasks. Never use the Codex GitHub connector
 - Keep each change within the agreed scope. If the scope is unclear or needs to
   change, stop and ask a maintainer before writing code.
 - A change to how a screen looks or behaves needs an approved design: a screen
-  listed in `docs/design-system.md`, or a design a maintainer approved on the
+  listed in the [design guide](docs/design-system.md), or a design a maintainer approved on the
   issue. If that file or the screen is missing, or designs conflict, stop and ask
   before writing code. Drafts and files under `resources/` are not approval.
 

@@ -4,7 +4,9 @@ labels: ["bug", "triage"]
 body:
   - type: markdown
     attributes:
-      value: Do not paste your own application data, documents or personal details.
+      value: |
+        This report is public. Use fake data only, including in logs and screenshots.
+        [Report security problems privately](https://github.com/kalagar/JobTrail/security/advisories/new).
   - type: textarea
     id: what
     attributes:
