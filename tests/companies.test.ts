@@ -35,6 +35,19 @@ describe('searchCompanies', () => {
     expect(names('ecole')).toEqual([])
   })
 
+  it.each([
+    ['Straße', 'STRAẞE'],
+    ['STRAẞE', 'Straße'],
+    ['Straße', 'STRASSE'],
+  ])('finds %s with %s', (stored, query) => {
+    getDb(dir).prepare('INSERT INTO companies (name) VALUES (?)').run(stored)
+    expect(names(query)).toEqual([stored])
+  })
+
+  it('handles queries beyond the SQLite LIKE pattern limit', () => {
+    expect(names('a'.repeat(50_000))).toEqual([])
+  })
+
   it('trims surrounding whitespace', () => {
     expect(names('  BETA ')).toEqual(['Beta Ltd'])
   })
