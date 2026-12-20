@@ -1,5 +1,7 @@
 name: PR issue reminder
 
+# Public repos block pull_request_target by default: without an Actions policy that
+# allows it for this file (Settings > Actions), every run ends in startup_failure.
 on:
   pull_request_target:
     types: [opened]
