@@ -1,4 +1,5 @@
 import Database from 'better-sqlite3'
+import { companySearchKey } from './company-search-key'
 import { mkdirSync } from 'fs'
 import path from 'path'
 
@@ -61,7 +62,7 @@ export function getDb(dataDir: string): Database.Database {
   db.pragma('foreign_keys = ON')
   // SQLite's built-in LIKE and NOCASE only fold ASCII letters.
   db.function('company_search_key', { deterministic: true }, value =>
-    String(value).normalize('NFC').toUpperCase()
+    companySearchKey(String(value))
   )
   applySchema(db)
 
