@@ -24,6 +24,11 @@ JobTrail has four invariants. A change that breaks one will not be merged:
 - **Not sure / new idea?** Open a [Discussion](https://github.com/kalagar/JobTrail/discussions)
   first. Large changes without prior agreement may be declined.
 
+## Code guides
+
+- [Architecture](docs/architecture.md): where code belongs and which imports are safe.
+- [Coding standards](docs/coding-standards.md): names, reuse, validation, errors and tests.
+
 ## Setup
 
 Use the latest Node.js 22 release to match JobTrail CI.

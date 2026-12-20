@@ -16,6 +16,29 @@ export default [
     },
   },
   {
+    // Shared UI gets data through props. See docs/architecture.md.
+    files: ['src/components/**/*.{ts,tsx}'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^(@/|(\\.\\./)+)lib(/|$)',
+              allowTypeImports: true,
+              message: 'Shared UI must not import storage code. Pass data in as props.',
+            },
+            {
+              regex: '^(better-sqlite3$|(node:)?fs(/|$))',
+              allowTypeImports: true,
+              message: 'Shared UI must not read the database or files. Pass data in as props.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     ignores: [
       '.next/**',
       'out/**',
