@@ -6,6 +6,7 @@
     "dev": "node scripts/next.cjs dev --turbopack",
     "build": "node scripts/next.cjs build",
     "start": "node scripts/next.cjs start",
+    "check": "node scripts/check.cjs",
     "lint": "eslint src tests",
     "format": "prettier --write src tests scripts *.config.* package.json tsconfig.json",
     "format:check": "prettier --check src tests scripts *.config.* package.json tsconfig.json",

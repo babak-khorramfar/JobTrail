@@ -25,33 +25,13 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: git diff --check "$BASE_SHA" HEAD
 
-      - name: Detect the app scaffold
-        id: app
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: |
-          if [[ -f package.json || -f package-lock.json ]] ||
-             git cat-file -e "$BASE_SHA:package.json" 2>/dev/null; then
-            test -f package.json
-            test -f package-lock.json
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "App scaffold is pending. Only the changed lines check applies."
-          fi
-
       - uses: actions/setup-node@v6
-        if: steps.app.outputs.present == 'true'
         with:
           node-version: 22
           package-manager-cache: false
 
       - name: Install dependencies
-        if: steps.app.outputs.present == 'true'
         run: npm ci
 
-      - name: Lint, typecheck, and test
-        if: steps.app.outputs.present == 'true'
-        run: |
-          npm run lint
-          npm run typecheck
-          npm test
+      - name: Run project checks
+        run: npm run check

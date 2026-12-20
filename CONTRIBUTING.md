@@ -26,17 +26,33 @@ JobTrail has four invariants. A change that breaks one will not be merged:
 
 ## Setup
 
-The app setup below requires Node.js 22+ and the scaffold from
-[#9](https://github.com/kalagar/JobTrail/issues/9). Check for `package.json`
-before running the npm commands.
+Use the latest Node.js 22 release to match JobTrail CI.
 
 ```bash
 git clone https://github.com/<you>/JobTrail.git
 cd JobTrail
-npm install
-npm run dev
-npm test
+npm ci
+npm run check
 ```
+
+Run `npm run dev` to start the app. Stop the dev server before running checks
+because the production build also writes to `.next/`.
+
+## Before opening a pull request
+
+Run `git diff --check` and `npm run check`. JobTrail CI checks the changed
+lines and runs the same command on pull requests and pushes to `master`.
+The command uses a temporary data folder, even if you set `JOBTRAIL_DATA_DIR`.
+It removes the folder after success or failure.
+
+Checks stop at the first failure. Fix that step and run the full check again.
+
+- **Format** — Run `npm run format` and review the diff.
+- **Lint and types** — Fix the reported file and line. Run `npm run lint`
+  or `npm run typecheck` to check the fix.
+- **Tests** — Run `npm test` and compare the expected and actual results.
+- **Build** — Read the first build error. If you switched Node versions,
+  run `npm ci` again to reinstall the SQLite module.
 
 ## Making a change
 
