@@ -1,9 +1,9 @@
 name: Credit contributors
 
 on:
-  pull_request_target:
+  # Each update checks all merged PRs, so skipped runs can catch up.
+  push:
     branches: [master]
-    types: [closed]
   workflow_dispatch:
 
 permissions:
@@ -19,8 +19,7 @@ jobs:
     if: >-
       github.repository == 'kalagar/JobTrail' &&
       vars.CREDITS_ISSUE != '' &&
-      (github.event.pull_request.merged == true ||
-       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'))
+      github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
