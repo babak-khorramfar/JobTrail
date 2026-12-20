@@ -16,6 +16,15 @@ export async function POST(request: NextRequest) {
     (f): f is File => f instanceof File && f.size > 0,
   )
 
+  const salaryFields = ['salary_min', 'salary_max', 'currency', 'salary_range'].map(
+    (key) => formData.get(key) ?? '',
+  )
+  if (salaryFields.some((value) => typeof value !== 'string')) {
+    return new Response('Invalid salary field', { status: 400 })
+  }
+  const [min, max, currency, legacy] = salaryFields.map((value) => String(value).trim())
+  const range = min && max ? `${min}–${max}` : min ? `From ${min}` : max ? `Up to ${max}` : ''
+
   try {
     const appId = await saveApplication(getDataDir(), {
       company_name: companyName,
@@ -24,7 +33,7 @@ export async function POST(request: NextRequest) {
       status: (formData.get('status') as string) || 'applied',
       job_description: (formData.get('job_description') as string) || undefined,
       notes: (formData.get('notes') as string) || undefined,
-      salary_range: (formData.get('salary_range') as string) || undefined,
+      salary_range: legacy || [range, currency].filter(Boolean).join(' ') || undefined,
       work_location: (formData.get('work_location') as string) || undefined,
       files,
     })

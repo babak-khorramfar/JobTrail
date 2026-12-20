@@ -1,3 +1,43 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@font-face {
+  font-family: 'Public Sans';
+  src: url('/fonts/public-sans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f6f8f7;
+  --surface: #fff;
+  --ink: #171717;
+  --muted: #525252;
+  --pine: #1f6f5c;
+  --line: #d4d4d4;
+  --warning: #78350f;
+  --warning-bg: #fffbeb;
+  --font-ui: 'Public Sans', system-ui, sans-serif;
+  --text-label: 0.875rem;
+  --text-body: 1rem;
+  --text-section: 1.125rem;
+  --text-brand: 1.25rem;
+  --text-title: 1.75rem;
+  --space-label: 6px;
+  --space-tight: 8px;
+  --space-control: 12px;
+  --space-field: 16px;
+  --space-page: 24px;
+  --space-section: 28px;
+  --radius-control: 8px;
+  --focus-ring: 2px solid var(--pine);
+  --focus-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-title: 1.875rem;
+    --space-section: 32px;
+  }
+}

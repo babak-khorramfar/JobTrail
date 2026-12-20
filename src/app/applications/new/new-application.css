@@ -1,0 +1,232 @@
+body:has(.new-application) {
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--text-body)/1.4 var(--font-ui);
+
+  > header {
+    height: 60px;
+    background: inherit;
+    padding-inline: max(var(--space-field), (100% - 848px) / 2);
+    border-color: var(--line);
+  }
+
+  > header a {
+    color: var(--ink);
+    font-size: var(--text-brand);
+    font-weight: 700;
+    line-height: 44px;
+  }
+
+  > main {
+    max-width: 720px;
+    padding: var(--space-page) var(--space-field);
+  }
+
+  > footer {
+    margin: 0;
+    padding: var(--space-field);
+    border: 0;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  :focus-visible,
+  .file-picker:focus-within {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+.new-application {
+  .home-link {
+    position: absolute;
+    top: 8px;
+    right: var(--space-field);
+    line-height: 44px;
+    color: var(--pine);
+    font-weight: 500;
+  }
+
+  h1,
+  h2 {
+    font-weight: 700;
+  }
+  h1 {
+    font-size: var(--text-title);
+  }
+  h2 {
+    font-size: var(--text-section);
+    border-bottom: 1px solid var(--line);
+    padding-block: 4px var(--space-tight);
+  }
+
+  [role='alert'] {
+    color: var(--warning);
+    background: var(--warning-bg);
+    padding: var(--space-control);
+    border-radius: var(--radius-control);
+  }
+
+  form,
+  section,
+  .posting-row,
+  .salary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-field);
+  }
+
+  form {
+    margin-top: var(--space-section);
+    gap: var(--space-section);
+  }
+  .salary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-tight);
+  }
+  fieldset,
+  label {
+    min-width: 0;
+  }
+  label,
+  legend {
+    font-size: var(--text-label);
+    font-weight: 500;
+  }
+  label {
+    display: grid;
+    gap: var(--space-label);
+  }
+  legend {
+    margin-bottom: var(--space-label);
+  }
+  input,
+  select,
+  textarea,
+  .file-picker,
+  .actions > * {
+    min-width: 0;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    padding: 10px var(--space-control);
+    min-height: 48px;
+    font: inherit;
+    font-weight: 400;
+    font-size: var(--text-body);
+  }
+
+  ::placeholder,
+  small {
+    color: var(--muted);
+  }
+  textarea {
+    min-height: 120px;
+  }
+  #job_description {
+    min-height: 144px;
+  }
+  .file-picker {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 60px;
+    border: 1px dashed var(--pine);
+    font-weight: 500;
+    color: var(--pine);
+  }
+
+  .file-picker input {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-tight);
+    min-height: 60px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  small {
+    display: block;
+  }
+  li button {
+    color: var(--pine);
+    min-height: 44px;
+    flex-shrink: 0;
+    font-size: var(--text-label);
+  }
+  .actions {
+    display: flex;
+    gap: var(--space-control);
+  }
+  .actions > * {
+    display: grid;
+    place-items: center;
+    min-height: 52px;
+    font-weight: 500;
+  }
+  .actions a {
+    width: 104px;
+    background: transparent;
+  }
+  .actions button {
+    flex: 1;
+    background: var(--pine);
+    color: var(--surface);
+    border-color: var(--pine);
+    font-weight: 700;
+  }
+  a:hover,
+  button:hover,
+  .file-picker:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (min-width: 768px) {
+  body:has(.new-application) > header {
+    height: 69px;
+  }
+  body:has(.new-application) > main {
+    padding: var(--space-section) var(--space-page);
+  }
+  .new-application {
+    .home-link {
+      position: static;
+      display: inline-block;
+      font-size: var(--text-label);
+    }
+    .posting-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .file-picker {
+      min-height: 112px;
+    }
+    #job_description {
+      min-height: 256px;
+    }
+    #notes {
+      min-height: 160px;
+    }
+    .actions {
+      justify-content: flex-end;
+      padding-top: var(--space-page);
+      border-top: 1px solid var(--line);
+    }
+    .actions > *,
+    .actions button {
+      width: auto;
+      flex: none;
+      padding-inline: 20px;
+      min-height: 44px;
+      font-size: var(--text-label);
+    }
+  }
+}
