@@ -39,8 +39,6 @@ see [SECURITY.md](SECURITY.md).
 
 ## Contributors
 
-Thank you to everyone who helps build JobTrail. We use [All Contributors](https://allcontributors.org/) to credit code, ideas, bug reports, reviews, and more.
-
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
@@ -57,10 +55,6 @@ Thank you to everyone who helps build JobTrail. We use [All Contributors](https:
 <!-- prettier-ignore-end -->
 
 <!-- ALL-CONTRIBUTORS-LIST:END -->
-
-See [how to add a contributor](CONTRIBUTING.md#credit-contributors).
-
-Claude is also listed as a co-author on some commits.
 
 ## License
 
