@@ -28,6 +28,13 @@ describe('searchCompanies', () => {
     expect(names('CM')).toEqual(['Acme', 'acme labs'])
   })
 
+  it('matches Unicode case variants and equivalent accent forms', () => {
+    getDb(dir).prepare('INSERT INTO companies (name) VALUES (?)').run('École')
+    expect(names('école')).toEqual(['École'])
+    expect(names('E\u0301CO')).toEqual(['École'])
+    expect(names('ecole')).toEqual([])
+  })
+
   it('trims surrounding whitespace', () => {
     expect(names('  BETA ')).toEqual(['Beta Ltd'])
   })

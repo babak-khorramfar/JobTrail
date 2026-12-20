@@ -11,7 +11,7 @@ export function searchCompanies(db: Database.Database, text: string): Company[] 
   const literal = text.trim().replace(/[!%_]/g, '!$&')
   return db.prepare<[string], Company>(`
     SELECT id, name, created_at FROM companies
-    WHERE name LIKE ? ESCAPE '!'
-    ORDER BY name COLLATE NOCASE
+    WHERE company_search_key(name) LIKE company_search_key(?) ESCAPE '!'
+    ORDER BY company_search_key(name), name
   `).all(`%${literal}%`)
 }
