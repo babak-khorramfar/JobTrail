@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "NEXT_TELEMETRY_DISABLED=1 next dev --turbopack",
-    "build": "NEXT_TELEMETRY_DISABLED=1 next build",
-    "start": "NEXT_TELEMETRY_DISABLED=1 next start",
+    "dev": "node scripts/next.cjs dev --turbopack",
+    "build": "node scripts/next.cjs build",
+    "start": "node scripts/next.cjs start",
     "lint": "eslint src tests",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
