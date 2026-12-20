@@ -1,0 +1,7 @@
+---
+description: JobTrail shared agent rules
+alwaysApply: true
+---
+
+Before any task, read and follow `AGENTS.md` at the repository root. It holds the
+shared rules for scope, design, code, privacy, checks and review.

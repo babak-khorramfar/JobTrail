@@ -125,6 +125,9 @@ Review and include both `.all-contributorsrc` and `README.md` in your pull reque
 Using AI tools is fine. You are responsible for every line you submit: read it,
 test it, and be able to explain it in review.
 
+AI tools follow [AGENTS.md](AGENTS.md). Claude Code, GitHub Copilot and Cursor
+each have a short file that points to it, so change shared rules only there.
+
 ## License
 
 By contributing, you agree that your contributions are licensed under the

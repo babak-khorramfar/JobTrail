@@ -9,8 +9,12 @@ Use the GitHub CLI (`gh`) for GitHub tasks. Never use the Codex GitHub connector
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [BMAD team workflow](docs/bmad.md).
 - For work tied to a GitHub issue, read its acceptance criteria, its parent BMAD
   story if it has one, and any linked design or architecture that affects the task.
-- Keep each change within the agreed scope. If a change needs a different scope,
-  flag it for maintainer review before implementing it.
+- Keep each change within the agreed scope. If the scope is unclear or needs to
+  change, stop and ask a maintainer before writing code.
+- A change to how a screen looks or behaves needs an approved design: a screen
+  listed in `docs/design-system.md`, or a design a maintainer approved on the
+  issue. If that file or the screen is missing, or designs conflict, stop and ask
+  before writing code. Drafts and files under `resources/` are not approval.
 
 ## Issue first
 
@@ -32,9 +36,12 @@ Use the GitHub CLI (`gh`) for GitHub tasks. Never use the Codex GitHub connector
 
 ## Build and review
 
+- Follow [Architecture](docs/architecture.md) and
+  [Coding standards](docs/coding-standards.md).
+- Reuse existing code, controls and installed packages before adding new ones.
+- Add or update tests when you change logic.
 - BMAD skills are optional. If you use `bmad-build` for one sub-issue, use the
   sub-issue as the build target and the parent story as context. Leave the parent
   story open until a maintainer verifies the whole story.
-- Run `git diff --check`. For app changes, run `npm run lint`,
-  `npm run typecheck`, and `npm test` once the app scaffold is present.
-  Report the checks you ran and any you could not run.
+- Before handing off any change, run `git diff --check` and `npm run check`.
+  Report the results. Name each check you skipped or could not run, and why.
