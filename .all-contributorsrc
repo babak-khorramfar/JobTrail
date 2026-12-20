@@ -1,0 +1,24 @@
+{
+  "projectName": "JobTrail",
+  "projectOwner": "kalagar",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": ["README.md"],
+  "commit": false,
+  "contributors": [
+    {
+      "login": "kalagar",
+      "name": "Mansour Kalagar",
+      "avatar_url": "https://avatars.githubusercontent.com/u/6311592?v=4",
+      "profile": "https://github.com/kalagar",
+      "contributions": ["code", "doc", "test", "review", "maintenance"]
+    },
+    {
+      "login": "babak-khorramfar",
+      "name": "Babak Khorramfar",
+      "avatar_url": "https://avatars.githubusercontent.com/u/36890291?v=4",
+      "profile": "https://github.com/babak-khorramfar",
+      "contributions": ["code", "bug", "ideas"]
+    }
+  ]
+}

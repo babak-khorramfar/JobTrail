@@ -37,6 +37,31 @@ Questions and ideas go to [Discussions](https://github.com/kalagar/JobTrail/disc
 Please read our [Code of Conduct](CODE_OF_CONDUCT.md). To report a vulnerability,
 see [SECURITY.md](SECURITY.md).
 
+## Contributors
+
+Thank you to everyone who helps build JobTrail. We use [All Contributors](https://allcontributors.org/) to credit code, ideas, bug reports, reviews, and more.
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/kalagar"><img src="https://avatars.githubusercontent.com/u/6311592?v=4&size=100" width="100px" height="100px" alt="Mansour Kalagar"/><br /><sub><b>Mansour Kalagar</b></sub></a><br /><a href="https://github.com/kalagar/JobTrail/commits?author=kalagar" title="Code">💻</a> <a href="https://github.com/kalagar/JobTrail/commits?author=kalagar" title="Documentation">📖</a> <a href="https://github.com/kalagar/JobTrail/commits?author=kalagar" title="Tests">⚠️</a> <a href="https://github.com/kalagar/JobTrail/pulls?q=is%3Apr+reviewed-by%3Akalagar" title="Reviewed Pull Requests">👀</a> <a href="#maintenance-kalagar" title="Maintenance">🚧</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/babak-khorramfar"><img src="https://avatars.githubusercontent.com/u/36890291?v=4&size=100" width="100px" height="100px" alt="Babak Khorramfar"/><br /><sub><b>Babak Khorramfar</b></sub></a><br /><a href="https://github.com/kalagar/JobTrail/commits?author=babak-khorramfar" title="Code">💻</a> <a href="https://github.com/kalagar/JobTrail/issues?q=author%3Ababak-khorramfar" title="Bug reports">🐛</a> <a href="#ideas-babak-khorramfar" title="Ideas, Planning, & Feedback">🤔</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+See [how to add a contributor](CONTRIBUTING.md#credit-contributors).
+
+Claude is also listed as a co-author on some commits.
+
 ## License
 
 [MIT](LICENSE)
