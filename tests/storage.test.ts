@@ -1,11 +1,16 @@
 import { createHash } from 'crypto'
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getApplication, listApplications, saveApplication, updateStatus } from '@/lib/applications'
-import { closeDb } from '@/lib/db'
+import { closeDb, getDb } from '@/lib/db'
 import type { FileLike } from '@/lib/files'
+
+vi.mock('fs', async (importOriginal) => {
+  const fs = await importOriginal<typeof import('fs')>()
+  return { ...fs, writeFileSync: vi.fn(fs.writeFileSync) }
+})
 
 function makeFile(name: string, content: Buffer, type = 'application/pdf'): FileLike {
   return {
@@ -82,7 +87,7 @@ describe('Storage — AD-8 requirements', () => {
         status: 'applied',
         files: [makeFile('good.pdf', goodContent), badFile],
       }),
-    ).rejects.toThrow('Cannot read file')
+    ).rejects.toThrow('Could not store "bad.pdf". The application was not saved.')
 
     // No orphan files
     const uploadsContent = readdirSync(join(dataDir, 'uploads'))
@@ -91,6 +96,73 @@ describe('Storage — AD-8 requirements', () => {
     // No application row
     const apps = listApplications(dataDir)
     expect(apps).toHaveLength(0)
+  })
+
+  it('saves two files in one call (REQ-02)', async () => {
+    const resume = Buffer.from('fake resume bytes')
+    const letter = Buffer.from('fake cover letter bytes')
+
+    const id = await saveApplication(dataDir, {
+      company_name: 'Two Files Corp',
+      files: [makeFile('resume.pdf', resume), makeFile('letter.txt', letter, 'text/plain')],
+    })
+
+    const { company, documents, status_history } = getApplication(dataDir, id)!
+    expect(company.name).toBe('Two Files Corp')
+    expect(status_history.map((h) => h.status)).toEqual(['applied'])
+    expect(documents.map((d) => d.original_name).sort()).toEqual(['letter.txt', 'resume.pdf'])
+    expect(readdirSync(join(dataDir, 'uploads'))).toHaveLength(2)
+    for (const doc of documents) {
+      const original = doc.original_name === 'resume.pdf' ? resume : letter
+      expect(readFileSync(join(dataDir, 'uploads', doc.stored_id))).toEqual(original)
+    }
+  })
+
+  it('removes a partly written file and names it (REQ-02 failure)', async () => {
+    vi.mocked(writeFileSync).mockImplementationOnce((dest) => {
+      writeFileSync(dest, 'half')
+      throw Object.assign(new Error(`ENOSPC: no space left, write '${dest}'`), { code: 'ENOSPC' })
+    })
+
+    await expect(
+      saveApplication(dataDir, {
+        company_name: 'Full Disk Corp',
+        files: [makeFile('big.pdf', Buffer.from('half and the rest'))],
+      }),
+    ).rejects.toThrow('Could not store "big.pdf" (ENOSPC). The application was not saved.')
+
+    expect(readdirSync(join(dataDir, 'uploads'))).toHaveLength(0)
+    expect(listApplications(dataDir)).toHaveLength(0)
+  })
+
+  it('failed insert leaves no orphan and no rows (REQ-02 failure)', async () => {
+    const db = getDb(dataDir)
+    db.exec(`CREATE TRIGGER fail_documents BEFORE INSERT ON documents
+      BEGIN SELECT RAISE(ABORT, 'insert failed'); END`)
+
+    await expect(
+      saveApplication(dataDir, {
+        company_name: 'Insert Fail Corp',
+        files: [makeFile('a.pdf', Buffer.from('a')), makeFile('b.pdf', Buffer.from('b'))],
+      }),
+    ).rejects.toThrow('insert failed')
+
+    expect(readdirSync(join(dataDir, 'uploads'))).toHaveLength(0)
+    expect(listApplications(dataDir)).toHaveLength(0)
+    expect(db.prepare('SELECT id FROM companies').all()).toHaveLength(0)
+  })
+
+  it('leaves no orphan when the database cannot open', async () => {
+    mkdirSync(join(dataDir, 'jobtrail.db'))
+
+    await expect(
+      saveApplication(dataDir, {
+        company_name: 'No Database Corp',
+        files: [makeFile('a.pdf', Buffer.from('a'))],
+      }),
+    ).rejects.toThrow()
+
+    expect(readdirSync(join(dataDir, 'uploads'))).toHaveLength(0)
   })
 
   it('stores a 50,000-character note in full (REQ-13)', async () => {

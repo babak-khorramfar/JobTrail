@@ -66,8 +66,8 @@ export async function saveApplication(dataDir: string, input: ApplicationInput):
 
   const fileData = await copyFilesToStorage(dataDir, input.files)
 
-  const db = getDb(dataDir)
   try {
+    const db = getDb(dataDir)
     const appId = db.transaction(() => {
       const companyName = input.company_name.trim()
 

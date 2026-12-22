@@ -28,17 +28,16 @@ export async function copyFilesToStorage(
   mkdirSync(dir, { recursive: true })
 
   const results: StoredFile[] = []
-  const written: string[] = []
+  const storedIds: string[] = []
 
-  try {
-    for (const file of files) {
-      const bytes = await file.arrayBuffer()
-      const buf = Buffer.from(bytes)
-      const storedId = randomUUID()
-      const dest = path.join(dir, storedId)
+  for (const file of files) {
+    const storedId = randomUUID()
+    // Recorded before the write so a partly written file is deleted too.
+    storedIds.push(storedId)
 
-      writeFileSync(dest, buf)
-      written.push(dest)
+    try {
+      const buf = Buffer.from(await file.arrayBuffer())
+      writeFileSync(path.join(dir, storedId), buf)
 
       results.push({
         storedId,
@@ -47,18 +46,18 @@ export async function copyFilesToStorage(
         size: buf.length,
         sha256: createHash('sha256').update(buf).digest('hex'),
       })
+    } catch (err) {
+      deleteStoredFiles(dataDir, storedIds)
+      // Show the code (such as ENOSPC), not the message: that contains the full local path.
+      const code = (err as NodeJS.ErrnoException)?.code
+      const reason = typeof code === 'string' ? ` (${code})` : ''
+      throw new Error(`Could not store "${file.name}"${reason}. The application was not saved.`, {
+        cause: err,
+      })
     }
-    return results
-  } catch (err) {
-    for (const p of written) {
-      try {
-        unlinkSync(p)
-      } catch {
-        /* ignore */
-      }
-    }
-    throw err
   }
+
+  return results
 }
 
 export function deleteStoredFiles(dataDir: string, storedIds: string[]): void {
@@ -67,7 +66,7 @@ export function deleteStoredFiles(dataDir: string, storedIds: string[]): void {
     try {
       unlinkSync(path.join(dir, id))
     } catch {
-      /* ignore */
+      // The file may never have been written, and the save error matters more.
     }
   }
 }
