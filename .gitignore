@@ -13,6 +13,9 @@ data/
 
 # Playwright
 test-results/
+# Only images from Linux, where JobTrail CI runs, are shared
+tests/e2e/*-snapshots/*-darwin.png
+tests/e2e/*-snapshots/*-win32.png
 
 # Node
 node_modules/
