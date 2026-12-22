@@ -198,6 +198,9 @@ body:has(.jobtrail-home) > header a:focus-visible {
   border-bottom: 1px solid #e0e4e1;
   padding-block: 10px;
 }
+.home-activity time {
+  white-space: nowrap;
+}
 .home-activity a {
   color: var(--ink);
   font-weight: 500;
@@ -212,10 +215,29 @@ body:has(.jobtrail-home) > header a:focus-visible {
     padding-inline: var(--space-field);
   }
   .home-activity li {
-    grid-template-columns: 50px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1fr);
     gap: 8px;
   }
   .home-company {
     padding-inline: 8px;
+  }
+}
+
+/* Share the date width across activity rows so it follows their longest label. */
+@supports (grid-template-columns: subgrid) {
+  .home-activity ul {
+    display: grid;
+    grid-template-columns: minmax(84px, max-content) 132px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  .home-activity li {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+  @media (max-width: 480px) {
+    .home-activity ul {
+      grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 8px;
+    }
   }
 }

@@ -1,3 +1,5 @@
+import { getDb, closeDb } from '../../src/lib/db'
+import { saveApplication } from '../../src/lib/applications'
 import { expect, test } from './fixtures'
 
 test('home searches companies live, supports keyboard and pre-fills new applications', async ({
@@ -47,4 +49,55 @@ test('recent activity reports status changes only, and the empty home is usable'
   await expect(activity.getByText('Status changed to Interview')).toBeVisible()
   await expect(activity.getByText('Applied', { exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Application history' })).toHaveCount(0)
+})
+
+test('recent activity dates size to their content and stay aligned on narrow screens', async ({
+  page,
+  app,
+}) => {
+  const seed = async (name: string, date: string) => {
+    const id = await saveApplication(app.dataDir, { company_name: name, files: [] })
+    getDb(app.dataDir)
+      .prepare('UPDATE status_changes SET changed_at = ? WHERE application_id = ?')
+      .run(date, id)
+    closeDb(app.dataDir)
+  }
+  await seed('Example Short Co', '2026-05-01T12:00:00Z')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(app.url)
+  await page.evaluate(() => document.fonts.ready)
+  const dates = page.getByRole('region', { name: 'Recent activity' }).locator('time')
+  const shortWidth = await dates.evaluate((element) => element.getBoundingClientRect().width)
+
+  await seed('Example September Co', '2026-09-30T12:00:00Z')
+  await seed('Example December Co', '2026-12-22T12:00:00Z')
+  for (const width of [320, 390, 480, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto(app.url)
+    await page.evaluate(() => document.fonts.ready)
+    await expect(dates).toHaveCount(3)
+    await expect(dates.nth(1)).toHaveAttribute('datetime', '2026-09-30T12:00:00Z')
+    const result = await dates.evaluateAll((elements) => {
+      const rowData = elements.map((element) => {
+        const range = document.createRange()
+        range.selectNodeContents(element)
+        const rects = Array.from(range.getClientRects())
+        const box = element.getBoundingClientRect()
+        return {
+          lines: new Set(rects.map((rect) => rect.top)).size,
+          fits: rects.every((rect) => rect.right <= box.right + 1),
+          dateWidth: box.width,
+          nextColumn: element.nextElementSibling!.getBoundingClientRect().left,
+        }
+      })
+      return {
+        allFit: rowData.every((row) => row.lines === 1 && row.fits),
+        aligned: new Set(rowData.map((row) => row.nextColumn)).size === 1,
+        dateWidth: rowData[0].dateWidth,
+        pageFits: document.documentElement.scrollWidth <= window.innerWidth,
+      }
+    })
+    expect(result).toMatchObject({ allFit: true, aligned: true, pageFits: true })
+    if (width <= 480) expect(result.dateWidth).toBeGreaterThan(shortWidth)
+  }
 })
