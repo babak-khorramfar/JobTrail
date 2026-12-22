@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </Link>
         </header>
         <main className="mx-auto max-w-4xl px-6 py-8">{children}</main>
-        <footer className="mt-16 border-t border-stone-100 py-5 text-center text-xs text-stone-400">
+        <footer className="mt-16 border-t border-stone-100 py-5 text-center text-xs text-[var(--muted)]">
           Saved on this computer · no account · no network
         </footer>
       </body>

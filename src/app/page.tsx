@@ -26,7 +26,7 @@ export default function HomePage() {
       </div>
 
       {applications.length === 0 ? (
-        <div className="py-16 text-center text-stone-400">
+        <div className="py-16 text-center text-[var(--muted)]">
           <p className="mb-3 text-base">No applications yet.</p>
           <Link href="/applications/new" className="text-sm text-green-700 hover:underline">
             Add your first one →
@@ -70,7 +70,7 @@ export default function HomePage() {
                       View
                     </a>
                   ) : (
-                    <span className="text-stone-300">—</span>
+                    <span className="text-[var(--muted)]">—</span>
                   )}
                 </td>
               </tr>

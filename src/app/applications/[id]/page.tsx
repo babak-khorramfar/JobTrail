@@ -38,7 +38,7 @@ export default async function ApplicationDetailPage({
             </a>
           )}
         </div>
-        <Link href="/" className="text-sm text-stone-400 hover:text-stone-600">
+        <Link href="/" className="text-sm text-[var(--muted)] hover:underline">
           ← Back
         </Link>
       </div>
@@ -88,8 +88,8 @@ export default async function ApplicationDetailPage({
         {app.status_history.length > 0 && (
           <ol className="mt-3 space-y-1">
             {app.status_history.map((h, i) => (
-              <li key={i} className="text-xs text-stone-400">
-                <span className="font-medium text-stone-500">{h.status}</span> — {h.changed_at}
+              <li key={i} className="text-xs text-[var(--muted)]">
+                <span className="font-medium">{h.status}</span> — {h.changed_at}
               </li>
             ))}
           </ol>
@@ -120,7 +120,7 @@ export default async function ApplicationDetailPage({
       <section className="mb-8">
         <h2 className="mb-3 font-semibold text-stone-900">Documents</h2>
         {app.documents.length === 0 ? (
-          <p className="text-sm text-stone-400">No documents attached.</p>
+          <p className="text-sm text-[var(--muted)]">No documents attached.</p>
         ) : (
           <ul className="divide-y divide-stone-100">
             {app.documents.map((doc) => (
@@ -132,7 +132,7 @@ export default async function ApplicationDetailPage({
                 >
                   {doc.original_name}
                 </a>
-                <span className="text-xs text-stone-400">
+                <span className="text-xs text-[var(--muted)]">
                   {doc.mime_type} · {fmt(doc.size)}
                 </span>
               </li>

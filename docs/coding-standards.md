@@ -97,7 +97,8 @@ Browser tests live in `tests/e2e/` and are named `*.e2e.ts`. Run them with
 `npm run test:e2e`. Import `test` from
 [`fixtures.ts`](../tests/e2e/fixtures.ts): it starts the built app with an empty
 data folder and its own port, and fails the test on any request that leaves the
-app.
+app. When you add a screen or a state, add it to the
+[accessibility checks](accessibility.md).
 
 ## When to discuss first
 

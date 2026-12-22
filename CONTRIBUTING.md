@@ -68,6 +68,7 @@ Checks stop at the first failure. Fix that step and run the full check again.
   `npm run test:e2e` to check the fix. For a build error, read the first one. If
   you switched Node versions, run `npm ci` again to reinstall the SQLite module.
   If the browser is missing, run `npx playwright install chromium`.
+  For an accessibility finding, see [Accessibility checks](docs/accessibility.md).
 
 ## Making a change
 
