@@ -53,6 +53,10 @@
   font-size: var(--text-label);
   font-weight: 700;
 }
+.home-header-action {
+  display: none;
+}
+
 .primary-action:hover {
   text-decoration: underline;
 }

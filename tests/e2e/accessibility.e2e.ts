@@ -21,7 +21,7 @@ test('core screens have no serious accessibility barriers', async ({ page, app }
     expect.soft(await findBarriers(page, name), name).toEqual([])
 
   await page.goto(app.url)
-  await expect(page.getByText('No applications yet.')).toBeVisible()
+  await expect(page.getByText('No recent companies.')).toBeVisible()
   await check('home, empty')
 
   await page.goto(`${app.url}/applications/new`)
@@ -58,7 +58,7 @@ test('core screens have no serious accessibility barriers', async ({ page, app }
   await check('detail, all fields')
 
   await page.goto(app.url)
-  await expect(page.getByRole('link', { name: 'Example Full Co' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Recent companies' }).getByRole('link', { name: /Example Full Co/ })).toBeVisible()
   await check('home, with applications')
 })
 
