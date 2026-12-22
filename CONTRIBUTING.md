@@ -69,6 +69,7 @@ Checks stop at the first failure. Fix that step and run the full check again.
   you switched Node versions, run `npm ci` again to reinstall the SQLite module.
   If the browser is missing, run `npx playwright install chromium`.
   For an accessibility finding, see [Accessibility checks](docs/accessibility.md).
+  For a changed screen image, see [Visual tests](docs/visual-tests.md).
 
 ## Making a change
 

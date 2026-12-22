@@ -11,6 +11,7 @@ export { expect }
 
 interface App {
   url: string
+  dataDir: string
   restart(): Promise<void>
 }
 
@@ -87,6 +88,7 @@ export const test = base.extend<{ app: App; blocked: string[]; guard: void }>({
       server = await start(port, dataDir)
       await provide({
         url: `http://localhost:${port}`,
+        dataDir,
         async restart() {
           await stop(server!)
           server = await start(port, dataDir)
