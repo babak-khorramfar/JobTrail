@@ -15,7 +15,7 @@ interface App {
   restart(): Promise<void>
 }
 
-async function freePort(): Promise<number> {
+export async function freePort(): Promise<number> {
   const server = createServer().listen(0)
   await once(server, 'listening')
   const address = server.address()
@@ -24,12 +24,16 @@ async function freePort(): Promise<number> {
   return address.port
 }
 
-async function start(port: number, dataDir: string): Promise<ChildProcess> {
-  const server = spawn(
-    process.execPath,
-    ['scripts/next.cjs', 'start', '-H', 'localhost', '-p', String(port)],
-    { env: { ...process.env, JOBTRAIL_DATA_DIR: dataDir }, stdio: 'inherit' },
-  )
+/** Starts the app the way the npm scripts do, so tests see the same network settings. */
+export async function start(
+  port: number,
+  dataDir: string,
+  command: 'start' | 'dev' = 'start',
+): Promise<ChildProcess> {
+  const server = spawn(process.execPath, ['scripts/next.cjs', command, '-p', String(port)], {
+    env: { ...process.env, JOBTRAIL_DATA_DIR: dataDir },
+    stdio: 'inherit',
+  })
   try {
     await expect
       .poll(async () => (await fetch(`http://localhost:${port}`).catch(() => null))?.ok, {
@@ -43,7 +47,7 @@ async function start(port: number, dataDir: string): Promise<ChildProcess> {
   return server
 }
 
-async function stop(server: ChildProcess) {
+export async function stop(server: ChildProcess) {
   if (server.exitCode !== null || server.signalCode !== null) return
   const exited = once(server, 'exit')
   server.kill()
