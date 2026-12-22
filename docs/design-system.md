@@ -117,3 +117,41 @@ Use [Field and PrimaryAction](../src/components/ui/controls.tsx) on forms.
   on actions and fields.
 - The browser checks required fields and URLs. After a failed save, the
   page shows the server message in an alert above the form.
+
+### Storybook decision
+
+**Deferred by the maintainer on 2026-12-22**
+([#56](https://github.com/kalagar/JobTrail/issues/56)). Storybook is a separate
+tool that shows components and their states outside the app.
+
+| Component       | Used on                       | States in code                        | Not in code       |
+| --------------- | ----------------------------- | ------------------------------------- | ----------------- |
+| `PrimaryAction` | Home, new application, detail | Default, hover, focus                 | Disabled, loading |
+| `Field`         | New application, detail       | Default, placeholder, focus, required | Error, disabled   |
+
+The error alert, file picker, salary inputs and Cancel link are used only on the
+new application form and are not shared.
+
+Reasons:
+
+- Two shared components are too few to need a catalog. Playwright can reach all
+  their states on real pages.
+- Storybook 11.1.0 needs TypeScript 5.9 or later for Next.js. JobTrail uses 5.8.
+- It adds about 24 packages to review and update, estimated from npm data.
+- It sends telemetry by default. The setting in its config file does not stop the
+  first event. That needs a command flag or an environment variable.
+
+Gaps in the current examples:
+
+- No automated test checks hover or focus styles. The
+  [keyboard checklist](accessibility.md#keyboard-checklist) covers focus by hand.
+- The form error and the empty file picker have accessibility checks but no
+  approved image in the [visual tests](visual-tests.md).
+- Disabled, loading and field error states are not in the code. Neither is the
+  file error shown on the approved new application screens.
+
+Review this decision when either is true:
+
+1. `src/components/ui/` exports five or more components.
+2. An approved design gives a shared component a state that Playwright cannot
+   reach on a real page.
