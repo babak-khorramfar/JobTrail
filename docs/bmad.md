@@ -46,7 +46,7 @@ to the specs and list the smaller tasks.
 
 ## Set up the optional skills
 
-Use Node.js 22+, [uv](https://docs.astral.sh/uv/getting-started/installation/),
+Use Node.js 22.18+, [uv](https://docs.astral.sh/uv/getting-started/installation/),
 and an assistant that supports agent skills. From the repo root, restore the
 versions in `skills-lock.json`. This example is for Codex. Use
 `--agent claude-code` for Claude Code.

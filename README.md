@@ -14,7 +14,7 @@ Early stage. Planning is done; the first story is being built. See the
 [open issues](https://github.com/kalagar/JobTrail/issues).
 
 Planned stack: Next.js (App Router, TypeScript), SQLite via `better-sqlite3`,
-Vitest. Node.js 22+. Details in the
+Vitest. Node.js 22.18+. Details in the
 [architecture note](_bmad-output/initiative-jobtrail/tickets/epic-application-tracking/arch-epic-application-tracking/arch-epic-application-tracking.md).
 
 ## Getting started
