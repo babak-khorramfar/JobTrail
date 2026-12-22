@@ -62,7 +62,7 @@ for (const { width, height } of [
     await page.goto(app.url)
     await compare('home')
 
-    await page.getByRole('link', { name: 'Example Full Co' }).click()
+    await page.getByRole('link', { name: 'Example Full Co', exact: true }).click()
     await expect(page.getByRole('heading', { name: 'Example Full Co' })).toBeVisible()
     await compare('detail')
 
