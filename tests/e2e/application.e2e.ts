@@ -16,10 +16,10 @@ test('keeps an application and its document across a restart', async ({ page, ap
   await page.getByRole('button', { name: 'Save application' }).click()
   await expect(page.getByRole('heading', { name: 'Example Fake Co' })).toBeVisible()
 
+  const applicationUrl = page.url()
   await app.restart()
 
-  await page.goto(app.url)
-  await page.getByRole('link', { name: 'Example Fake Co' }).click()
+  await page.goto(applicationUrl)
   await page.getByLabel('Status').selectOption('interview')
   await page.getByRole('button', { name: 'Update' }).click()
   await expect(page.getByRole('definition').first()).toHaveText('interview')

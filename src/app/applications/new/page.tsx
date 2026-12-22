@@ -8,9 +8,10 @@ const STATUSES = ['applied', 'screening', 'interview', 'offer', 'rejected', 'gho
 export default async function NewApplicationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>
+  searchParams: Promise<{ error?: string; company?: string | string[] }>
 }) {
-  const { error } = await searchParams
+  const { error, company } = await searchParams
+  const companyName = typeof company === 'string' ? company : ''
 
   return (
     <div className="new-application">
@@ -23,7 +24,7 @@ export default async function NewApplicationPage({
         <section>
           <h2>1. Company</h2>
           <Field label="Company name">
-            <input id="company_name" name="company_name" required />
+            <input id="company_name" name="company_name" defaultValue={companyName} required />
           </Field>
         </section>
 
