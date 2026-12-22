@@ -1,3 +1,88 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@font-face {
+  font-family: 'Public Sans';
+  src: url('/fonts/public-sans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f6f8f7;
+  --surface: #fff;
+  --ink: #171717;
+  --muted: #525252;
+  --pine: #1f6f5c;
+  --line: #d4d4d4;
+  --warning: #78350f;
+  --warning-bg: #fffbeb;
+  --font-ui: 'Public Sans', system-ui, sans-serif;
+  --text-label: 0.875rem;
+  --text-body: 1rem;
+  --text-section: 1.125rem;
+  --text-brand: 1.25rem;
+  --text-title: 1.75rem;
+  --space-label: 6px;
+  --space-tight: 8px;
+  --space-control: 12px;
+  --space-field: 16px;
+  --space-page: 24px;
+  --space-section: 28px;
+  --radius-control: 8px;
+  --focus-ring: 2px solid var(--pine);
+  --focus-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-title: 1.875rem;
+    --space-section: 32px;
+  }
+}
+
+.primary-action {
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  padding: var(--space-tight) var(--space-field);
+  border-radius: var(--radius-control);
+  background: var(--pine);
+  color: var(--surface);
+  font-size: var(--text-label);
+  font-weight: 700;
+}
+.primary-action:hover {
+  text-decoration: underline;
+}
+.primary-action:focus-visible,
+.field > :focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+.field {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-label);
+  font-weight: 500;
+  font-size: var(--text-label);
+}
+.field > :is(input, select, textarea),
+.new-application .salary input,
+.new-application .file-picker,
+.new-application .actions a {
+  min-width: 0;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  padding: 10px var(--space-control);
+  min-height: 48px;
+  font: inherit;
+  font-weight: 400;
+  font-size: var(--text-body);
+}
+.field ::placeholder {
+  color: var(--muted);
+}

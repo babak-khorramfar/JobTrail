@@ -1,137 +1,78 @@
 'use client'
 
 import Link from 'next/link'
-import { useRef, useState } from 'react'
-import { companySearchKey } from '@/lib/company-search-key'
+import { useState } from 'react'
+import { Field, PrimaryAction } from '@/components/ui/controls'
+import { companySearchKey } from '@/shared/company-search-key'
 import type { ApplicationSummary } from '@/lib/applications'
 import type { Company } from '@/lib/companies'
+import type { HomeActivity } from '@/lib/home-activity'
 
-const STATUS_LABEL: Record<string, string> = {
-  applied: 'Applied',
-  screening: 'Screening',
-  interview: 'Interview',
-  offer: 'Offer',
-  rejected: 'Rejected',
-  ghosted: 'Ghosted',
+const labels: Record<string, string> = { applied: 'Applied', screening: 'Screening', interview: 'Interview', offer: 'Offer', rejected: 'Rejected', ghosted: 'Ghosted' }
+function date(value: string) {
+  return new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+}
+function Status({ value }: { value: string }) {
+  return <span className="jt-status" data-status={value}><span aria-hidden="true">{value === 'screening' ? '◆' : value === 'rejected' ? '×' : '●'}</span> {labels[value] ?? value}</span>
 }
 
-export default function CompanySearch({ initialQuery, companies, applications }: {
+export default function CompanySearch({ initialQuery, companies, applications, activity }: {
   initialQuery: string
   companies: Pick<Company, 'id' | 'name'>[]
   applications: ApplicationSummary[]
+  activity: HomeActivity[]
 }) {
   const [text, setText] = useState(initialQuery)
-  const input = useRef<HTMLInputElement>(null)
+  const [showAll, setShowAll] = useState(false)
   const query = text.trim()
   const key = companySearchKey(query)
-  const matches = (name: string) => companySearchKey(name).includes(key)
-  const results = companies.filter(company => matches(company.name))
-  const history = applications.filter(app => matches(app.company_name))
+  const byId = new Map(applications.map(app => [app.id, app]))
+  const names = new Map(companies.map(company => [company.id, company.name]))
+  const ordered = [...companies].sort((a, b) => {
+    const ai = activity.findIndex(row => row.company_id === a.id)
+    const bi = activity.findIndex(row => row.company_id === b.id)
+    return (ai < 0 ? Infinity : ai) - (bi < 0 ? Infinity : bi)
+  })
+  const results = ordered.filter(company => companySearchKey(company.name).includes(key))
+  const visible = query || showAll ? results : results.slice(0, 4)
 
-  return (
-    <div>
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-2xl font-bold tracking-tight text-stone-900">Companies</h1>
-        <Link
-          href="/applications/new"
-          className="bg-green-700 hover:bg-green-800 text-white text-sm font-medium px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-green-700 focus:ring-offset-2"
-        >
-          New application
-        </Link>
-      </div>
-
-      <form action="/" method="get" role="search" className="mb-4" onSubmit={event => event.preventDefault()}>
-        <label htmlFor="company-search" className="block mb-2 font-medium">Search companies</label>
-        <div className="flex gap-2">
-          <input id="company-search" type="search" name="q" ref={input} value={text} onChange={event => setText(event.target.value)} autoFocus
-            className="min-w-0 flex-1 rounded border border-stone-400 px-3 py-2 focus:ring-2 focus:ring-green-700" />
-          <button type="button" disabled={!text}
-            onClick={() => { setText(''); input.current?.focus() }}
-            className="rounded border px-4 py-2 disabled:opacity-50">
-            Clear
-          </button>
-        </div>
-      </form>
-      <p role="status" className="text-sm text-stone-600">
-        {results.length === 0 ? 'No company matches' :
-          results.length === 1 ? '1 company' : results.length + ' companies'}
-      </p>
-      {results.length ? (
-        <ul className="my-4 max-h-64 overflow-auto divide-y divide-stone-200">
-          {results.map(company => (
-            <li key={company.id}>
-              <Link href={`/companies/${company.id}`} prefetch={false}
-                className="block py-2 px-1 text-green-800 hover:underline focus-visible:ring-inset focus-visible:ring-2">
-                {company.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : query && (
-        <div className="my-6">
-          <Link href={{ pathname: '/applications/new', query: { company: query } }}
-            className="text-green-800 underline">
-            New application for {query}
-          </Link>
-        </div>
-      )}
-
-      {history.length > 0 && <h2 className="mt-8 mb-4 text-xl font-bold">Applications</h2>}
-      {query && !history.length ? null : history.length === 0 ? (
-        <div className="text-center py-16 text-stone-400">
-          <p className="mb-3 text-base">No applications yet.</p>
-          <Link href="/applications/new" className="text-green-700 hover:underline text-sm">
-            Add your first one →
-          </Link>
-        </div>
-      ) : (
-        <table className="w-full text-sm border-collapse">
-          <thead>
-            <tr className="border-b border-stone-200">
-              <th className="text-left pb-3 font-medium text-stone-500 pr-6">Company</th>
-              <th className="text-left pb-3 font-medium text-stone-500 pr-6">Status</th>
-              <th className="text-left pb-3 font-medium text-stone-500 pr-6">Applied</th>
-              <th className="text-left pb-3 font-medium text-stone-500">Posting</th>
-            </tr>
-          </thead>
-          <tbody>
-            {history.map((app) => (
-              <tr key={app.id} className="border-b border-stone-100 hover:bg-white/60">
-                <td className="py-3 pr-6">
-                  <Link
-                    href={`/applications/${app.id}`}
-                    className="font-medium text-green-800 hover:underline"
-                  >
-                    {app.company_name}
-                  </Link>
-                </td>
-                <td className="py-3 pr-6">
-                  <span className="text-xs font-semibold uppercase tracking-wide text-stone-600">
-                    {STATUS_LABEL[app.status] ?? app.status}
-                  </span>
-                </td>
-                <td className="py-3 pr-6 text-stone-500 tabular-nums">
-                  {app.applied_date ?? '—'}
-                </td>
-                <td className="py-3">
-                  {app.posting_url ? (
-                    <a
-                      href={app.posting_url}
-                      className="text-green-700 hover:underline"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View
-                    </a>
-                  ) : (
-                    <span className="text-stone-300">—</span>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+  return <div className="trail-home">
+    <div className="jt-topline"><span>YOUR APPLICATION NOTEBOOK</span><span className="jt-local"><span aria-hidden="true">●</span> Saved on this computer</span></div>
+    <div className="jt-intro">
+      <div><h1>Did I already<br className="jt-break" /> apply here?</h1><p>Find the company. Pick up where you left off.</p></div>
+      <div className="jt-create"><PrimaryAction href="/applications/new">+ New application</PrimaryAction><span>{applications.length} applications · {companies.length} companies</span></div>
     </div>
-  )
+    <form className="jt-search" role="search" action="/" method="get" onSubmit={event => event.preventDefault()}>
+      <Field label="Search companies"><input autoFocus type="search" name="q" value={text} onChange={event => setText(event.target.value)} placeholder="Start with a company name…" /></Field>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <p role="status">{query ? results.length + (results.length === 1 ? ' company found' : ' companies found') : 'Your previous applications, one search away.'}</p>
+    </form>
+    <div className="jt-workspace">
+      <section className="jt-companies" aria-label="Companies">
+        <div className="jt-section-title"><h2>{query ? 'Search results' : showAll ? 'All companies' : 'Recent companies'}</h2><span>{String(results.length).padStart(2, '0')}</span></div>
+        {visible.map(company => {
+          const rows = activity.filter(row => row.company_id === company.id)
+          return <details className="jt-company" key={company.id}>
+            <summary><span className="jt-company-copy"><strong>{company.name}</strong><small>{rows.length} {rows.length === 1 ? 'application' : 'applications'}{rows[0] && ' · last change ' + date(rows[0].changed)}</small></span>{rows[0] && <Status value={rows[0].status} />}<span className="jt-expand" aria-hidden="true">+</span></summary>
+            <div className="jt-company-content">
+              {rows.map(row => <Link className="jt-application" key={row.id} href={'/applications/' + row.id}><span>Application #{row.id}<small>Applied {byId.get(row.id)?.applied_date ?? 'date not recorded'}</small></span><Status value={row.status}/><span aria-hidden="true">↗</span></Link>)}
+              <Link className="jt-text-link" href={{ pathname:'/applications/new', query: {company:company.name} }}>New application for {company.name} →</Link>
+            </div>
+          </details>
+        })}
+        {!visible.length && <div className="jt-empty"><h3>{query ? 'No company matches' : 'Your next chapter starts here.'}</h3><p>{query ? 'Start a new application with this company name already filled in.' : 'Add your first application to start keeping track.'}</p><Link className="jt-text-link" href={{ pathname:'/applications/new', query: { company:query } }}>{query ? 'New application for ' + query : 'Add your first application'} →</Link></div>}
+        {!query && results.length > 4 && <button className="jt-show-all" onClick={() => setShowAll(!showAll)}>{showAll ? 'Show recent companies' : 'View all ' + results.length + ' companies'} <span aria-hidden="true">→</span></button>}
+      </section>
+      <aside className="jt-activity" aria-label="Latest changes">
+        <div className="jt-section-title"><h2>Latest changes</h2><span aria-hidden="true">↗</span></div>
+        <p className="jt-aside-hint">The latest update to each application.</p>
+        <ol>{activity.slice(0, 5).map(row => <li key={row.id}><Link href={'/applications/' + row.id}><time dateTime={row.changed}>{date(row.changed)}</time><strong>{names.get(row.company_id)}</strong><span>{labels[row.status] ?? row.status}</span></Link></li>)}</ol>
+        {!activity.length && <p className="jt-aside-hint">Updates will appear here as you go.</p>}
+        <div className="jt-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg><div><strong>A little more peace of mind.</strong><p>Your applications and documents stay on this computer.</p></div></div>
+      </aside>
+    </div>
+    <details className="jt-history"><summary>Application history <span>{applications.length}</span></summary>
+      <div className="jt-table-scroll"><table><thead><tr><th>Company</th><th>Status</th><th>Applied</th><th>Posting</th></tr></thead><tbody>{applications.map(app => <tr key={app.id}><td><Link href={'/applications/' + app.id}>{app.company_name}</Link></td><td><Status value={app.status}/></td><td>{app.applied_date ?? '—'}</td><td>{app.posting_url ? <a href={app.posting_url} target="_blank" rel="noopener noreferrer">View ↗</a> : '—'}</td></tr>)}</tbody></table></div>
+    </details>
+  </div>
 }
