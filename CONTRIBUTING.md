@@ -106,6 +106,44 @@ Never include your own application data, documents or personal details in an iss
 
 Security problems: do **not** open a public issue — follow [SECURITY.md](SECURITY.md).
 
+## Dependency updates
+
+Every Monday, Dependabot checks npm packages and GitHub Actions for new versions
+([settings](.github/dependabot.yml)). Minor and patch updates share one pull
+request for npm and one for Actions. Each major update gets its own. Security
+fixes can arrive on any day. A new version waits three days before Dependabot
+suggests it, except for security fixes.
+
+**Linked issue.** Dependabot cannot fill in the pull request template. Its titles
+start with `Refs #<issue>` instead, which links the tracking issue set in
+`dependabot.yml`. A major update that needs code changes gets its own issue.
+
+These pull requests need the same JobTrail CI and code owner approval as any
+other. Never turn on automatic merging. Before approving:
+
+1. **Release notes** — Read them for every package in the pull request. Look for
+   breaking changes, a new minimum Node.js version, and new telemetry, downloads
+   or network features. A minor update of a `0.x` package can also break things.
+2. **Lockfile** — Only expect `package.json` and `package-lock.json` to change.
+   In the lockfile, question packages you cannot trace to the update, `resolved`
+   addresses outside `https://registry.npmjs.org/`, and new `hasInstallScript`
+   entries. For Actions, only the version or commit in `.github/workflows/`
+   should change.
+3. **Offline behavior** — Check out the pull request, then run `npm ci` and
+   `npm run check`. After a Playwright update, run `npx playwright install chromium`
+   between the two. The browser tests fail if a page contacts another address, but
+   they do not see requests made by the server. For a Next.js, React or SQLite
+   update, also turn off the network and start the built app with an empty data
+   folder: `JOBTRAIL_DATA_DIR="$(mktemp -d)" npm start`. Save an application with
+   a fake document and download it again.
+4. **Matching packages** — Keep `next` with `eslint-config-next`, and `react` with
+   `react-dom`. If a major update splits a pair, update both in one pull request.
+
+**Rollback.** Revert the merged pull request on GitHub, link the tracking issue in
+the new pull request, and merge it after the usual checks. Then run `npm ci` to
+restore the old packages. To stop Dependabot suggesting the bad version again, add
+it under `ignore` in `dependabot.yml` with the reason, in the same pull request.
+
 ## Credit contributors
 
 After a pull request merges into `master`, the [credits workflow](.github/workflows/contributors.yml)

@@ -1,0 +1,30 @@
+# How to review these pull requests: CONTRIBUTING.md, "Dependency updates".
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # Links every update pull request to its tracking issue through the title.
+    commit-message:
+      prefix: 'Refs #83'
+    # Major updates match no group, so each one gets its own pull request.
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # These types must match the Node.js version in ci.yml. Change both by hand.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: 'Refs #83'
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
