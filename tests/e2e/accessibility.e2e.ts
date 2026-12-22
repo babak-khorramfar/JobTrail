@@ -58,7 +58,11 @@ test('core screens have no serious accessibility barriers', async ({ page, app }
   await check('detail, all fields')
 
   await page.goto(app.url)
-  await expect(page.getByRole('region', { name: 'Recent companies' }).getByRole('link', { name: /Example Full Co/ })).toBeVisible()
+  await expect(
+    page
+      .getByRole('region', { name: 'Recent companies' })
+      .getByRole('link', { name: /Example Full Co/ }),
+  ).toBeVisible()
   await check('home, with applications')
 })
 
