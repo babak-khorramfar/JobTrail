@@ -25,11 +25,13 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
 
   try {
     const bytes = readFileSync(path.join(dataDir, 'uploads', doc.stored_id))
+    // Headers only accept Latin-1: ASCII fallback here, the real name goes in filename*.
+    const fallback = doc.original_name.replace(/[^ -~]/g, '_').replace(/["\\]/g, '\\$&')
     const encoded = encodeURIComponent(doc.original_name)
     return new Response(bytes, {
       headers: {
         'Content-Type': doc.mime_type,
-        'Content-Disposition': `attachment; filename="${doc.original_name}"; filename*=UTF-8''${encoded}`,
+        'Content-Disposition': `attachment; filename="${fallback}"; filename*=UTF-8''${encoded}`,
         'Content-Length': String(doc.size),
       },
     })
