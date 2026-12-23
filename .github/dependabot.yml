@@ -17,6 +17,10 @@ updates:
       # These types must match the Node.js version in ci.yml. Change both by hand.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # typescript-eslint does not support TypeScript 7 yet. Remove this when it does:
+      # https://github.com/typescript-eslint/typescript-eslint/issues/10940
+      - dependency-name: typescript
+        versions: ['>=7']
 
   - package-ecosystem: github-actions
     directory: /
