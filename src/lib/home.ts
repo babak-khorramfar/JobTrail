@@ -27,16 +27,22 @@ export function getHomeData(db: Database.Database): {
       WITH company_counts AS (
         SELECT company_id, COUNT(*) AS application_count
         FROM applications GROUP BY company_id
-      ), latest AS (
-        SELECT a.company_id, sc.status, sc.changed_at,
-          ROW_NUMBER() OVER (PARTITION BY a.company_id ORDER BY sc.changed_at DESC, sc.id DESC) AS position
+      ), ranked_changes AS (
+        SELECT a.company_id, a.status, sc.changed_at,
+          ROW_NUMBER() OVER (PARTITION BY a.company_id ORDER BY sc.changed_at DESC, sc.id DESC) AS latest_position,
+          ROW_NUMBER() OVER (
+            PARTITION BY a.company_id
+            ORDER BY CASE WHEN a.status IN ('applied', 'screening', 'interview', 'offer') THEN 0 ELSE 1 END,
+              sc.changed_at DESC, sc.id DESC
+          ) AS status_position
         FROM status_changes sc JOIN applications a ON a.id = sc.application_id
       )
       SELECT c.id, c.name, COALESCE(counts.application_count, 0) AS application_count,
-        latest.changed_at AS last_change, latest.status
+        latest.changed_at AS last_change, preferred.status
       FROM companies c
       LEFT JOIN company_counts counts ON counts.company_id = c.id
-      LEFT JOIN latest ON latest.company_id = c.id AND latest.position = 1
+      LEFT JOIN ranked_changes latest ON latest.company_id = c.id AND latest.latest_position = 1
+      LEFT JOIN ranked_changes preferred ON preferred.company_id = c.id AND preferred.status_position = 1
       ORDER BY company_search_key(c.name), c.name, c.id
     `,
     )
