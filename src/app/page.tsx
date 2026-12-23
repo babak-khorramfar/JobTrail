@@ -36,9 +36,9 @@ export default function HomePage() {
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-b border-stone-200">
-              <th className="pb-3 pr-6 text-left font-medium text-stone-500">Company</th>
-              <th className="pb-3 pr-6 text-left font-medium text-stone-500">Status</th>
-              <th className="pb-3 pr-6 text-left font-medium text-stone-500">Applied</th>
+              <th className="pr-6 pb-3 text-left font-medium text-stone-500">Company</th>
+              <th className="pr-6 pb-3 text-left font-medium text-stone-500">Status</th>
+              <th className="pr-6 pb-3 text-left font-medium text-stone-500">Applied</th>
               <th className="pb-3 text-left font-medium text-stone-500">Posting</th>
             </tr>
           </thead>
@@ -54,11 +54,11 @@ export default function HomePage() {
                   </Link>
                 </td>
                 <td className="py-3 pr-6">
-                  <span className="text-xs font-semibold uppercase tracking-wide text-stone-600">
+                  <span className="text-xs font-semibold tracking-wide text-stone-600 uppercase">
                     {STATUS_LABEL[app.status] ?? app.status}
                   </span>
                 </td>
-                <td className="py-3 pr-6 tabular-nums text-stone-500">{app.applied_date ?? '—'}</td>
+                <td className="py-3 pr-6 text-stone-500 tabular-nums">{app.applied_date ?? '—'}</td>
                 <td className="py-3">
                   {app.posting_url ? (
                     <a
