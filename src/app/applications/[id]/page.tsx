@@ -46,7 +46,7 @@ export default async function ApplicationDetailPage({
       {/* Key details */}
       <dl className="mb-8 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
         <dt className="font-medium text-stone-500">Status</dt>
-        <dd className="text-xs font-semibold uppercase tracking-wide">{app.status}</dd>
+        <dd className="text-xs font-semibold tracking-wide uppercase">{app.status}</dd>
 
         <dt className="font-medium text-stone-500">Applied</dt>
         <dd className="tabular-nums">{app.applied_date ?? '—'}</dd>
@@ -100,7 +100,7 @@ export default async function ApplicationDetailPage({
       {app.job_description && (
         <section className="mb-8">
           <h2 className="mb-2 font-semibold text-stone-900">Job description</h2>
-          <div className="whitespace-pre-wrap rounded border border-stone-200 bg-stone-50 p-4 text-sm leading-relaxed text-stone-700">
+          <div className="rounded-sm border border-stone-200 bg-stone-50 p-4 text-sm leading-relaxed whitespace-pre-wrap text-stone-700">
             {app.job_description}
           </div>
         </section>
@@ -110,7 +110,7 @@ export default async function ApplicationDetailPage({
       {app.notes && (
         <section className="mb-8">
           <h2 className="mb-2 font-semibold text-stone-900">Notes</h2>
-          <div className="whitespace-pre-wrap rounded border border-stone-200 bg-stone-50 p-4 text-sm leading-relaxed text-stone-700">
+          <div className="rounded-sm border border-stone-200 bg-stone-50 p-4 text-sm leading-relaxed whitespace-pre-wrap text-stone-700">
             {app.notes}
           </div>
         </section>

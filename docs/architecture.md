@@ -62,7 +62,11 @@ the browser and must not import values from `src/lib` either.
 - The app makes no outgoing requests. Do not add CDN links, remote fonts or
   images, `next/font/google`, analytics or error reporting services.
 - Run Next.js through the `npm` scripts. They use
-  [`scripts/next.cjs`](../scripts/next.cjs), which turns off Next.js telemetry.
+  [`scripts/next.cjs`](../scripts/next.cjs), which turns off Next.js telemetry
+  and only accepts connections from this computer.
+- [`src/proxy.ts`](../src/proxy.ts) answers only to `localhost`, `127.0.0.1` and
+  `[::1]`, and refuses changes sent by another website. Keep its matcher narrow:
+  Next.js cuts uploads over 10 MB when a proxy handles them.
 - A link the user clicks, such as a job posting, is fine. The app must not
   fetch it.
 

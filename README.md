@@ -9,24 +9,35 @@ interview taught you — entirely on your own machine.
 
 ## Status
 
-Early stage. Planning is done; the first story is being built. See the
+Early stage, with no releases yet. You can add an application with its documents,
+open it again, change its status, see its status history and download the documents.
+
+Company search, meetings and skill gaps are not ready yet. See the
 [project board](https://github.com/users/kalagar/projects/3) and
 [open issues](https://github.com/kalagar/JobTrail/issues).
 
-Planned stack: Next.js (App Router, TypeScript), SQLite via `better-sqlite3`,
-Vitest. Node.js 22+. Details in the
+Built with Next.js (App Router, TypeScript), SQLite via `better-sqlite3` and
+Vitest. Details in the
 [architecture note](_bmad-output/initiative-jobtrail/tickets/epic-application-tracking/arch-epic-application-tracking/arch-epic-application-tracking.md).
 
 ## Getting started
 
-Once the app lands:
+You need Git and Node.js 22.18 or later.
 
 ```bash
-npm install
+git clone https://github.com/kalagar/JobTrail.git
+cd JobTrail
+npm ci
 npm run dev
 ```
 
+Open <http://localhost:3000>. The app only accepts connections from this computer.
+Only the setup needs the internet, to download the code and packages.
+
 Your data lives in `./data/` (git-ignored). Set `JOBTRAIL_DATA_DIR` to use another folder.
+
+To back up your data, stop the app and copy the whole data folder. To restore it,
+stop the app and replace the data folder with your copy.
 
 ## Contributing
 
