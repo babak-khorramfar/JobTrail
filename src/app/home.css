@@ -11,6 +11,7 @@ body:has(.jobtrail-home) > header {
 }
 body:has(.jobtrail-home) > header > a:first-child {
   font-size: var(--text-brand);
+  line-height: 1.75rem;
   color: var(--ink);
   font-weight: 700;
 }
